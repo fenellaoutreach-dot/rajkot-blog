@@ -12,6 +12,8 @@ on:
       - 'articles/**'
       - 'robots.txt'
       - '.github/scripts/**'
+      - 'assets/analytics-consent.js'
+      - '**/index.html'
 permissions:
   contents: read
 concurrency:
@@ -36,6 +38,8 @@ jobs:
           from html.parser import HTMLParser
 
           BASE = "https://rajkot.blog"
+          ANALYTICS_TAG = '<script id="rajkot-analytics" src="/assets/analytics-consent.js" defer></script>'
+          ANALYTICS_ID = 'G-R2H3RKBH7G'
           SITEMAP = BASE + "/sitemap.xml"
           HOST = "rajkot.blog"
           LIMIT = 2_000_000
@@ -151,6 +155,16 @@ jobs:
           if not expected or not all(safe(u) for u in expected):
               raise SystemExit("Invalid repository sitemap")
           print("Expected repository sitemap URLs:", len(expected))
+          def analytics_ok(html):
+              return html.count(ANALYTICS_TAG) == 1 and "googletagmanager.com" not in html and "gtag(" not in html
+          for u in expected:
+              source = source_file(u)
+              if not source or not analytics_ok(source.read_text(encoding="utf-8")):
+                  raise SystemExit("Missing or duplicate consent integration: " + u)
+          analytics_source = Path("assets/analytics-consent.js").read_text(encoding="utf-8")
+          if ANALYTICS_ID not in analytics_source:
+              raise SystemExit("Unexpected GA4 measurement ID")
+          print("Repository analytics consent tags verified:", len(expected))
           urls = []
           for attempt in range(10):
               status, final, chain, body, error = fetch(SITEMAP)
@@ -182,8 +196,6 @@ jobs:
               expected_html = path.read_text(encoding='utf-8') if path else ''
               is_home = u == BASE + "/"
               needs_mobile = 'id="mobile-performance-v1"' in expected_html
-              if not is_home and not needs_mobile:
-                  return (u,fetch(u))
               expected_page = Page()
               expected_page.feed(expected_html)
               for attempt in range(5):
@@ -194,7 +206,7 @@ jobs:
                       actual.feed(body)
                       heading_ready = not is_home or home_heading_ok(actual)
                       mobile_ready = not needs_mobile or ('id="mobile-performance-v1"' in body and image_signature(actual) == image_signature(expected_page))
-                      if heading_ready and mobile_ready:
+                      if heading_ready and mobile_ready and analytics_ok(body):
                           return (u,result)
                   if attempt < 4: time.sleep(15)
               return (u,result)
@@ -206,6 +218,7 @@ jobs:
           content_verified = 0
           performance_markup_verified = 0
           homepage_h1_verified = 0
+          analytics_pages_verified = 0
           titles = {}
           anchors = []
           internal = set()
@@ -218,6 +231,8 @@ jobs:
               page = Page()
               page.feed(body)
               pages[u] = page
+              if analytics_ok(body): analytics_pages_verified += 1
+              else: issues.append(('live analytics integration missing or duplicate',u))
               if u == BASE + "/":
                   if not home_heading_ok(page):
                       issues.append(('live permanent homepage H1 contract failed', u, page.h1_count, page.h1_main_count, page.h1_ids, norm(page.h1_parts)))
@@ -268,6 +283,12 @@ jobs:
                           continue
                       internal.add(target)
                       if fragment: anchors.append((u,target,urllib.parse.unquote(fragment)))
+          for attempt in range(5):
+              status, final, chain, body, error = fetch(BASE + "/assets/analytics-consent.js")
+              if status == 200 and not chain and body.strip() == analytics_source.strip(): break
+              if attempt < 4: time.sleep(10)
+          else: issues.append(('live analytics script differs from commit', status, error))
+          print("Live analytics consent tags verified:", analytics_pages_verified)
           if homepage_h1_verified != 1:
               issues.append(('live homepage H1 not verified', BASE + "/"))
           for u,target,fragment in anchors:
@@ -299,7 +320,7 @@ jobs:
                               issues.append(("featured image response", latest, res.status, mime))
                   except Exception as e:
                       issues.append(("featured image check unavailable", latest, str(e)))
-          summary = {"expected_sitemap_urls":len(expected),"sitemap_urls":len(urls),"parsed_pages":len(pages),"unique_internal_targets":len(internal),"extra_targets_checked":len(extras),"cloudflare_protected_email_links_skipped":protected_email_links,"legacy_redirects_checked":len(legacy),"issues":len(issues),"source_metadata_verified":source_verified,"article_main_text_verified":content_verified,"performance_markup_verified":performance_markup_verified,"homepage_h1_verified":homepage_h1_verified,"warnings":len(warnings)}
+          summary = {"expected_sitemap_urls":len(expected),"sitemap_urls":len(urls),"parsed_pages":len(pages),"unique_internal_targets":len(internal),"extra_targets_checked":len(extras),"cloudflare_protected_email_links_skipped":protected_email_links,"legacy_redirects_checked":len(legacy),"issues":len(issues),"source_metadata_verified":source_verified,"article_main_text_verified":content_verified,"performance_markup_verified":performance_markup_verified,"homepage_h1_verified":homepage_h1_verified,"analytics_pages_verified":analytics_pages_verified,"warnings":len(warnings)}
           print(json.dumps(summary, indent=2))
           for issue in issues: print(json.dumps(issue, ensure_ascii=True))
           for warning in warnings: print('WARNING:',json.dumps(warning, ensure_ascii=True))

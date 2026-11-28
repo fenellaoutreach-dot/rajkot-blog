@@ -17,3 +17,13 @@ This is a launch-ready design **starter**, not a live news feed. Add dated, sour
 ## Permanent homepage heading
 
 Keep exactly one homepage H1 inside `<main>`: `<h1 id="homepage-heading">Rajkot News, Travel, Food, Business &amp; Education</h1>`. It belongs to the permanent `.home-intro` block, not the rotating `.feature` section. When updating the featured article, retain `<h2 id="hero-heading">` and its `aria-labelledby` relationship, and update only its title, description, label and link. Do not replace or regenerate the permanent H1. The live SEO audit independently checks the repository and deployed homepage against this contract on pushes and daily runs; it fails if the heading is missing, duplicated or changed.
+
+## Analytics integration
+
+Every published HTML page must include exactly once before `</head>`:
+
+```html
+<script id="rajkot-analytics" src="/assets/analytics-consent.js" defer></script>
+```
+
+Do not add a direct Google or GTM tag. This shared consent script enables GA4 G-R2H3RKBH7G only after affirmative consent; advertising consent is denied. The daily live audit checks all sitemap pages and the deployed script. Verify actual events in GA4 Realtime. Before AdSense, separately review applicable advertising CMP requirements.
