@@ -301,26 +301,38 @@ jobs:
           for (old, expected_destination), (status, final, chain, body, error) in batch(legacy, lambda pair: (pair, fetch(pair[0], False))):
               if status != 200 or final != expected_destination or not chain or any(code not in (301,308) for code, dest in chain):
                   issues.append(("legacy redirect", old, status, final, chain, error))
-          # Verify the newest listed article's featured image response separately.
-          article_urls = [u for u in urls if urllib.parse.urlsplit(u).path.startswith("/articles/") and not u.endswith("/")]
-          latest = article_urls[-1] if article_urls else None
-          if latest and latest in pages:
-              image_url = pages[latest].meta.get("og:image","")
-              print("Latest listed article:", latest)
-              print("Featured image URL:", image_url)
-              # Restrict external checks to the approved public media host.
-              if urllib.parse.urlsplit(image_url).scheme == "https" and urllib.parse.urlsplit(image_url).netloc in ("upload.wikimedia.org","thumb.wikimedia.org"):
-                  try:
-                      req = urllib.request.Request(image_url, headers={"User-Agent":"RajkotBlog-SEO-Audit/1.0 (https://rajkot.blog/contact/)","Range":"bytes=0-4095"})
-                      with urllib.request.urlopen(req, timeout=20) as res:
-                          mime = res.headers.get_content_type()
-                          sample = res.read(4096)
-                          print("Featured image HTTP:",res.status,"type:",mime,"bytes read:",len(sample))
-                          if res.status not in (200,206) or not mime.startswith("image/") or not sample:
-                              issues.append(("featured image response", latest, res.status, mime))
-                  except Exception as e:
-                      issues.append(("featured image check unavailable", latest, str(e)))
-          summary = {"expected_sitemap_urls":len(expected),"sitemap_urls":len(urls),"parsed_pages":len(pages),"unique_internal_targets":len(internal),"extra_targets_checked":len(extras),"cloudflare_protected_email_links_skipped":protected_email_links,"legacy_redirects_checked":len(legacy),"issues":len(issues),"source_metadata_verified":source_verified,"article_main_text_verified":content_verified,"performance_markup_verified":performance_markup_verified,"homepage_h1_verified":homepage_h1_verified,"analytics_pages_verified":analytics_pages_verified,"warnings":len(warnings)}
+          # Check all distinct Wikimedia images in the live pages, including
+          # article cards, not just the newest article's social image.
+          import re
+          wiki_images = {}
+          for u,page in pages.items():
+              candidates = [im.get("src","") for im in page.images] + [page.meta.get("og:image",""),page.meta.get("twitter:image","")]
+              for im in page.images:
+                  candidates.extend(s.strip().split()[0] for s in (im.get("srcset") or "").split(",") if s.strip())
+              for raw in candidates:
+                  p = urllib.parse.urlsplit(raw or "")
+                  if p.scheme == "https" and p.netloc in ("upload.wikimedia.org","thumb.wikimedia.org"):
+                      wiki_images.setdefault(raw,set()).add(u)
+          steps = {20,40,60,120,250,330,500,960,1280,1920,3840}
+          def check_image(url):
+              match = re.search(r"/(\d+)px-",urllib.parse.urlsplit(url).path)
+              if match and int(match.group(1)) not in steps:
+                  return (url,False,"nonstandard Wikimedia thumbnail width")
+              try:
+                  req = urllib.request.Request(url,headers={"User-Agent":"RajkotBlog-SEO-Audit/1.0 (https://rajkot.blog/contact/)","Range":"bytes=0-4095"})
+                  with urllib.request.urlopen(req,timeout=12) as res:
+                      mime=res.headers.get_content_type()
+                      sample=res.read(4096)
+                      ok=res.status in (200,206) and mime.startswith("image/") and bool(sample)
+                      return (url,ok,str(res.status)+" "+mime)
+              except Exception as e:
+                  return (url,False,str(e))
+          wiki_images_verified = 0
+          for image_url,ok,detail in batch(sorted(wiki_images),check_image):
+              if ok: wiki_images_verified += 1
+              else: issues.append(("Wikimedia image check failed",image_url,detail,sorted(wiki_images[image_url])))
+          print("Wikimedia images verified:",wiki_images_verified,"of",len(wiki_images))
+          summary = {"expected_sitemap_urls":len(expected),"sitemap_urls":len(urls),"parsed_pages":len(pages),"unique_internal_targets":len(internal),"extra_targets_checked":len(extras),"cloudflare_protected_email_links_skipped":protected_email_links,"legacy_redirects_checked":len(legacy),"issues":len(issues),"source_metadata_verified":source_verified,"article_main_text_verified":content_verified,"performance_markup_verified":performance_markup_verified,"homepage_h1_verified":homepage_h1_verified,"analytics_pages_verified":analytics_pages_verified,"wiki_images_verified":wiki_images_verified,"wiki_images_checked":len(wiki_images),"warnings":len(warnings)}
           print(json.dumps(summary, indent=2))
           for issue in issues: print(json.dumps(issue, ensure_ascii=True))
           for warning in warnings: print('WARNING:',json.dumps(warning, ensure_ascii=True))
