@@ -22,7 +22,7 @@ concurrency:
 jobs:
   audit:
     runs-on: ubuntu-latest
-    timeout-minutes: 10
+    timeout-minutes: 20
     steps:
       - name: Read sitemap from triggering commit
         uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6, Node 24
@@ -315,24 +315,53 @@ jobs:
                       wiki_images.setdefault(raw,set()).add(u)
           steps = {20,40,60,120,250,330,500,960,1280,1920,3840}
           def check_image(url):
-              match = re.search(r"/(\d+)px-",urllib.parse.urlsplit(url).path)
-              if match and int(match.group(1)) not in steps:
-                  return (url,False,"nonstandard Wikimedia thumbnail width")
               try:
                   req = urllib.request.Request(url,headers={"User-Agent":"RajkotBlog-SEO-Audit/1.0 (https://rajkot.blog/contact/)","Range":"bytes=0-4095"})
                   with urllib.request.urlopen(req,timeout=12) as res:
                       mime=res.headers.get_content_type()
                       sample=res.read(4096)
                       ok=res.status in (200,206) and mime.startswith("image/") and bool(sample)
-                      return (url,ok,str(res.status)+" "+mime)
+                      return ("ok" if ok else "error",str(res.status)+" "+mime)
+              except urllib.error.HTTPError as e:
+                  if e.code == 429:
+                      return ("rate_limited","HTTP 429; Retry-After: "+str(e.headers.get("Retry-After","not provided")))
+                  return ("error",str(e))
               except Exception as e:
-                  return (url,False,str(e))
+                  return ("error",str(e))
           wiki_images_verified = 0
-          for image_url,ok,detail in batch(sorted(wiki_images),check_image):
-              if ok: wiki_images_verified += 1
-              else: issues.append(("Wikimedia image check failed",image_url,detail,sorted(wiki_images[image_url])))
-          print("Wikimedia images verified:",wiki_images_verified,"of",len(wiki_images))
-          summary = {"expected_sitemap_urls":len(expected),"sitemap_urls":len(urls),"parsed_pages":len(pages),"unique_internal_targets":len(internal),"extra_targets_checked":len(extras),"cloudflare_protected_email_links_skipped":protected_email_links,"legacy_redirects_checked":len(legacy),"issues":len(issues),"source_metadata_verified":source_verified,"article_main_text_verified":content_verified,"performance_markup_verified":performance_markup_verified,"homepage_h1_verified":homepage_h1_verified,"analytics_pages_verified":analytics_pages_verified,"wiki_images_verified":wiki_images_verified,"wiki_images_checked":len(wiki_images),"warnings":len(warnings)}
+          wiki_images_failed = 0
+          wiki_images_deferred = 0
+          wiki_images_attempted = 0
+          valid_images = []
+          # Validate every thumbnail URL locally even if the remote service limits requests.
+          for image_url in sorted(wiki_images):
+              match = re.search(r"/(\d+)px-",urllib.parse.urlsplit(image_url).path)
+              if match and int(match.group(1)) not in steps:
+                  wiki_images_failed += 1
+                  issues.append(("Wikimedia image check failed",image_url,"nonstandard Wikimedia thumbnail width",sorted(wiki_images[image_url])))
+              else:
+                  valid_images.append(image_url)
+          # Prioritize the most recently added articles, then check others serially.
+          recent = {u:i for i,u in enumerate(urls) if "/articles/" in u and not u.endswith("/")}
+          valid_images.sort(key=lambda image_url:(-max((recent.get(u,-1) for u in wiki_images[image_url]),default=-1),image_url))
+          for i,image_url in enumerate(valid_images):
+              if i: time.sleep(2)
+              wiki_images_attempted += 1
+              state,detail = check_image(image_url)
+              if state == "ok":
+                  wiki_images_verified += 1
+              elif state == "rate_limited":
+                  # Stop contacting the provider for this run; do not bypass its limit.
+                  deferred = valid_images[i:]
+                  wiki_images_deferred = len(deferred)
+                  warnings.append(("Wikimedia verification incomplete due to rate limit",detail,deferred))
+                  print("::warning::Wikimedia HTTP 429; "+str(wiki_images_deferred)+" image URLs not verified; no more Wikimedia requests this run.")
+                  break
+              else:
+                  wiki_images_failed += 1
+                  issues.append(("Wikimedia image check failed",image_url,detail,sorted(wiki_images[image_url])))
+          print("Wikimedia image verification: total",len(wiki_images),"HTTP attempted",wiki_images_attempted,"verified",wiki_images_verified,"failed",wiki_images_failed,"deferred",wiki_images_deferred)
+          summary = {"expected_sitemap_urls":len(expected),"sitemap_urls":len(urls),"parsed_pages":len(pages),"unique_internal_targets":len(internal),"extra_targets_checked":len(extras),"cloudflare_protected_email_links_skipped":protected_email_links,"legacy_redirects_checked":len(legacy),"issues":len(issues),"source_metadata_verified":source_verified,"article_main_text_verified":content_verified,"performance_markup_verified":performance_markup_verified,"homepage_h1_verified":homepage_h1_verified,"analytics_pages_verified":analytics_pages_verified,"wiki_images_verified":wiki_images_verified,"wiki_images_total":len(wiki_images),"wiki_images_checked":wiki_images_attempted,"wiki_images_failed":wiki_images_failed,"wiki_images_deferred":wiki_images_deferred,"warnings":len(warnings)}
           print(json.dumps(summary, indent=2))
           for issue in issues: print(json.dumps(issue, ensure_ascii=True))
           for warning in warnings: print('WARNING:',json.dumps(warning, ensure_ascii=True))
