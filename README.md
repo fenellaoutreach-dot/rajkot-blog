@@ -27,3 +27,7 @@ Every published HTML page must include exactly once before `</head>`:
 ```
 
 Do not add a direct Google or GTM tag. This shared consent script enables GA4 G-R2H3RKBH7G only after affirmative consent; advertising consent is denied. The daily live audit checks all sitemap pages and the deployed script. Verify actual events in GA4 Realtime. Before AdSense, separately review applicable advertising CMP requirements.
+
+## Homepage freshness
+
+Prepend each new editorial batch to the first `#latest .story-grid`, newest or editorial lead first. Keep the static `.feature` and `.breaking` fallback synchronized when publishing. The shared `assets/homepage-freshness.js` also selects the first latest card and first news card on page load, using the existing local links and text only, so the visible hero and news strip follow new content without a separate manual rotation. It does not alter the permanent H1. With JavaScript disabled, the static fallback is displayed.
