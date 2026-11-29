@@ -31,3 +31,7 @@ Do not add a direct Google or GTM tag. This shared consent script enables GA4 G-
 ## Homepage freshness
 
 Prepend each new editorial batch to the first `#latest .story-grid`, newest or editorial lead first. Keep the static `.feature` and `.breaking` fallback synchronized when publishing. The shared `assets/homepage-freshness.js` also selects the first latest card and first news card on page load, using the existing local links and text only, so the visible hero and news strip follow new content without a separate manual rotation. It does not alter the permanent H1. With JavaScript disabled, the static fallback is displayed.
+
+## AdSense ownership verification (pre-approval)
+
+The homepage includes the AdSense account verification meta tag and `/ads.txt` declares the associated Google publisher account. These are non-executable verification methods. Do not load the advertising script or enable ad placements until the site is approved and advertising consent, privacy disclosures and a Google-certified CMP for applicable regions have been configured and checked. Keep the existing optional GA4 consent separate; analytics acceptance is not advertising consent.
