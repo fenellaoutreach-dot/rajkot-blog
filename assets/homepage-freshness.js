@@ -16,7 +16,7 @@
   if (featured) {
     const isNews = featured.category.toLowerCase() === "news";
     document.getElementById("featured-label").textContent = (isNews ? "Featured News" : "Featured " + featured.category + " Guide") + " • " + featured.date;
-    document.getElementById("hero-heading").textContent = featured.title;
+    document.getElementById("hero-heading").textContent = "Featured: " + featured.title;
     document.getElementById("featured-description").textContent = featured.description;
     const link = document.getElementById("featured-link");
     link.href = featured.href;
