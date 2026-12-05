@@ -62,6 +62,8 @@ with (out/'inventory.csv').open('w',newline='',encoding='utf-8') as f:
 summary={'articles':len(rows),'under_350_words':sum(r['words']<350 for r in rows),'no_source_domains':sum(r['source_domains']==0 for r in rows),'flagged_for_review':sum(bool(r['review_signals']) for r in rows),'exact_duplicate_groups':duplicates,'similarity_pairs':pairs}
 (out/'summary.json').write_text(json.dumps(summary,indent=2),encoding='utf-8')
 print(json.dumps(summary,indent=2))
+for row in sorted(rows,key=lambda r:(not bool(r['review_signals']),r['words'])):
+    if row['review_signals']: print('REVIEW',json.dumps(row,ensure_ascii=True))
 if os.environ.get('GITHUB_STEP_SUMMARY'):
     with open(os.environ['GITHUB_STEP_SUMMARY'],'a',encoding='utf-8') as f:
         f.write('## Content quality triage — automated, not a Google verdict\n\n')
