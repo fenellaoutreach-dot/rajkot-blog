@@ -203,7 +203,7 @@ def preflight(root,ref):
     changed=changed_files(ref,root)
     new_pages=set(pages)-old_urls
     for path in changed:
-        if re.fullmatch(r"articles/[a-z0-9-]+\.html",path) and (root/path).is_file() and BASE+"/"+path[:-5] not in pages:
+        if path != "articles/index.html" and re.fullmatch(r"articles/[a-z0-9-]+\.html",path) and (root/path).is_file() and BASE+"/"+path[:-5] not in pages:
             new.add(("article missing from sitemap",BASE+"/"+path[:-5],""))
     for u in old_urls-set(pages):new.add(("removed sitemap URL requires separate review",u,""))
     # Do not permit publication of a new article with legacy debt.
