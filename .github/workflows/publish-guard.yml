@@ -1,0 +1,43 @@
+name: Fast publish guard
+on:
+  push:
+    branches: [main, 'publish/**']
+  pull_request:
+    branches: [main]
+  workflow_dispatch:
+permissions:
+  contents: read
+concurrency:
+  group: publish-guard-${{ github.ref }}
+  cancel-in-progress: true
+jobs:
+  source:
+    name: Source regression gate
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Choose comparison commit
+        id: base
+        env:
+          BEFORE: ${{ github.event.before }}
+          PR_BASE: ${{ github.event.pull_request.base.sha }}
+        run: |
+          if [ -n "$PR_BASE" ]; then BASE="$PR_BASE"
+          elif [ "$GITHUB_REF" = refs/heads/main ] && [ -n "$BEFORE" ] && [ "$BEFORE" != 0000000000000000000000000000000000000000 ]; then BASE="$BEFORE"
+          elif [ "$GITHUB_REF" = refs/heads/main ]; then BASE="$(git rev-parse HEAD^)"
+          else BASE="$(git merge-base HEAD origin/main)"
+          fi
+          echo "sha=$BASE" >> "$GITHUB_OUTPUT"
+      - name: Self-tests and source gate
+        env:
+          BASE: ${{ steps.base.outputs.sha }}
+        run: python3 scripts/publish-guard.py --self-test --base "$BASE"
+      - name: Verify changed live pages
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        env:
+          BASE: ${{ steps.base.outputs.sha }}
+        run: python3 scripts/publish-guard.py --base "$BASE" --live

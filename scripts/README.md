@@ -4,3 +4,7 @@ Prepend new cards to homepage `#latest .story-grid` and `/articles/` `.grid`, ad
 
 ## Content quality gate (5 December 2026)
 Prefer 2–3 carefully researched new articles at most per day, and 5–10 substantive improvements when research permits. These are internal planning targets, not Google requirements. Do not manufacture length or publish to satisfy a quota. Check the existing sitemap for the same reader intent; add to an existing page when possible. Record sources and actual changes. Run `python3 .github/scripts/content-quality-audit.py` for inventory and review signals before publication. Automated flags are not findings of policy violations. No fake bylines, credentials, prices, firsthand experiences or update dates. Review financial and safety claims separately. Do not delete or redirect overlapping articles until their unique value and search performance have been reviewed.
+
+## Fast publish guard (8 December 2026)
+
+Follow the staging and verification contract in ../AGENTS.md. Run `python3 scripts/publish-guard.py --self-test --base <current-main-sha>` on the candidate. It uses Python standard library and no AI or external requests for the structural scan. Newly introduced issues block the staging check; existing debt remains visible. The main-branch workflow verifies only changed sitemap routes, while the comprehensive Live SEO audit runs daily or manually. Do not confuse a passed source check with a live or Sitechecker pass.
