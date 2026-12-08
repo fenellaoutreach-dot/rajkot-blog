@@ -21,7 +21,7 @@
   const css = document.createElement("style");
   css.textContent = ".rj-ad{box-sizing:border-box;width:100%;max-width:100%;margin:24px auto;text-align:center;overflow:hidden;clear:both}.rj-ad-label{display:block;font:11px/18px system-ui,sans-serif;color:#647487;letter-spacing:.045em;text-transform:uppercase;margin:0 0 4px}.rj-ad iframe{display:block;border:0;margin:0 auto;max-width:100%;background:transparent}.rj-ad-choice{box-sizing:border-box;max-width:760px;margin:18px auto;padding:14px;border:1px solid #dce4ea;border-radius:8px;background:#fff;color:#172e3e;font:14px/1.5 system-ui,sans-serif;text-align:left}.rj-ad-choice p{margin:0 0 10px;font:inherit}.rj-ad-choice button,.rj-ad-settings{font:600 13px/1.4 system-ui,sans-serif;border:1px solid #627383;border-radius:5px;padding:7px 12px;background:#fff;color:#172e3e;cursor:pointer;margin:3px 8px 3px 0}.rj-ad-settings{display:block;margin:14px auto}.rj-ad-choice a{color:#125078;text-decoration:underline}.rj-ad-choice button:focus-visible,.rj-ad-settings:focus-visible{outline:3px solid #f36b35;outline-offset:2px}.rj-ad-choice[hidden]{display:none!important}";
   document.head.appendChild(css);
-  const topAnchor = home ? main.querySelector(".lead-grid") : (main.querySelector("figure") || main.querySelector("h1"));
+  const topAnchor = home ? main.querySelector(".home-intro") : (main.querySelector("h1") || main.querySelector("figure"));
   if (!topAnchor) return;
   const prefs = document.createElement("section");
   prefs.className = "rj-ad-choice";
@@ -29,9 +29,11 @@
   prefs.innerHTML = '<p><strong>Advertising preferences</strong><br>Optional third-party ads help fund Rajkot.blog. Adsterra and its partners may use cookies or similar identifiers to serve and measure ads. You can accept or reject these ads separately from analytics. <a href="/privacy-policy/">Privacy policy</a>.</p><button type="button" data-ad-choice="allow">Accept ads</button><button type="button" data-ad-choice="deny">Reject ads</button>';
   prefs.hidden = choice !== null;
   topAnchor.after(prefs);
+  if(home) prefs.style.width="min(760px, calc(100% - 40px))";
   const settings = document.createElement("button");
   settings.type = "button"; settings.className = "rj-ad-settings"; settings.textContent = "Advertising choices";
-  main.appendChild(settings);
+  topAnchor.after(settings);
+  if(choice===null) settings.hidden=true;
   settings.addEventListener("click",() => {prefs.hidden=false; prefs.scrollIntoView({block:"center"}); prefs.querySelector("button").focus();});
   if (gpc) {prefs.querySelector('[data-ad-choice="allow"]').disabled=true; prefs.querySelector("p").append(" Your browser's Global Privacy Control signal is enabled.");}
   prefs.addEventListener("click",e => {
@@ -43,6 +45,7 @@
   });
   window.addEventListener("storage",e => {if(e.key===KEY || e.key===null) location.reload();});
   if (choice !== "allow") return;
+  settings.style.margin="4px auto";
   const banners = {
     mobile:{key:"ddb885f33fd78d29f4a41c57ba2e3f74",width:320,height:50},
     rectangle:{key:"74d0689ebd97336408e7e3161b9a9378",width:300,height:250},
@@ -73,7 +76,8 @@
     if(width < (isNative?728:unit.width)){slot.remove();return;}
     // Defer network requests until the ad is approaching the viewport; no refresh loops.
     const load=()=>{if(!frame.hasAttribute("srcdoc"))frame.srcdoc=html;};
-    if("IntersectionObserver" in window){
+    if(anchor===topAnchor){frame.loading="eager";load();}
+    else if("IntersectionObserver" in window){
       const observer=new IntersectionObserver(entries=>{if(entries.some(entry=>entry.isIntersecting)){observer.disconnect();load();}},{rootMargin:"300px 0px"});
       observer.observe(slot);
     }else{load();}
@@ -84,7 +88,7 @@
   if(article){
     const headings=[...main.querySelectorAll("h2")];
     if(headings.length>=4 && available>=300)embed(headings[Math.floor(headings.length/2)],"rectangle",true);
-    if(available>=728 && headings.length>=4)embed(settings,"native",true);
+    if(available>=728 && headings.length>=4)embed(main.lastElementChild,"native",true);
   }else{
     const bottom=main.querySelector(".about-strip");
     if(available>=728 && bottom)embed(bottom,"native",true);
