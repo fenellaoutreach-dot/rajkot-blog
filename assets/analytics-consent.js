@@ -50,3 +50,6 @@
   if(choice===null){clearCookies();open();}else{close();if(choice==="allow")start();else clearCookies();}
   window.addEventListener("storage",e=>{if(e.key===KEY||e.key===null)location.reload();});
 })();
+
+/* Temporary display advertising: independent from GA4 and Google CMP. */
+(()=>{if(document.getElementById("rajkot-adsterra-loader"))return;const s=document.createElement("script");s.id="rajkot-adsterra-loader";s.src="/assets/adsterra-display.js";s.async=true;document.head.appendChild(s);})();
