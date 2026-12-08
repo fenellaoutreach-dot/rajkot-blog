@@ -6,7 +6,8 @@
   window.__rajkotAdsterra=true;
   const path=location.pathname.replace(/\/+$/,"")||"/", home=path==="/";
   const article=/^\/articles\/[a-z0-9-]+(?:\.html)?$/.test(path)&&document.querySelector('meta[property="og:type"][content="article"]');
-  if(!home&&(!article||/(?:kids|children|child-|bal-bhavan|hospital|aiims|medical|health|patient|vaccin|blood-bank)/i.test(path)))return;
+  const archive=/^\/articles(?:\/(?:page\/\d+|category\/[a-z-]+(?:\/page\/\d+)?))?$/.test(path);
+  if(!home&&!archive&&(!article||/(?:kids|children|child-|bal-bhavan|hospital|aiims|medical|health|patient|vaccin|blood-bank)/i.test(path)))return;
   if(navigator.globalPrivacyControl===true||navigator.doNotTrack==="1")return;
   let optedOut=false;
   try{optedOut=JSON.parse(localStorage.getItem(KEY))?.choice==="deny";}catch(_){return;}
@@ -64,14 +65,19 @@
     if(eager||!("IntersectionObserver" in window)){load();return;}
     const observer=new IntersectionObserver(entries=>{if(entries.some(e=>e.isIntersecting)){observer.disconnect();load();}},{rootMargin:"300px 0px"});observer.observe(slot);
   }
-  const top=home?main.querySelector(".home-intro"):main.querySelector("h1");
+  const top=home?main.querySelector(".home-intro"):archive?(main.querySelector(".category-pills")||main.querySelector(".category-count")||main.firstElementChild):main.querySelector("h1");
   const available=home?Math.min(1180,document.documentElement.clientWidth-40):main.getBoundingClientRect().width-parseFloat(getComputedStyle(main).paddingLeft||"0")-parseFloat(getComputedStyle(main).paddingRight||"0");
-  if(available>=728&&document.documentElement.clientWidth>=768)insert(top,"desktop",false,true);
-  else if(available>=320)insert(top,"mobile",false,true);
+  const desktopViewport=document.documentElement.clientWidth>=768;
+  const topFormat=available>=728&&desktopViewport?"desktop":available>=320?"mobile":available>=300?"rectangle":null;
+  if(topFormat)insert(top,topFormat,false,true);
   if(article){
     const h=[...main.querySelectorAll("h2")];
-    if(h.length>=4&&available>=300)insert(h[Math.floor(h.length/2)],"rectangle",true);
+    if(h.length>=2&&available>=300&&topFormat!=="rectangle")insert(h[Math.floor(h.length/2)],"rectangle",true);
     if(h.length>=4&&available>=728)insert(opt,"native",true);
+  }else if(archive){
+    const grid=main.querySelector(".grid");
+    if(grid&&available>=728)insert(grid,"native");
+    else if(grid&&available>=300&&topFormat!=="rectangle")insert(grid,"rectangle");
   }else{
     const bottom=main.querySelector(".about-strip");
     if(available>=728)insert(bottom,"native",true);
