@@ -28,6 +28,8 @@ jobs:
         uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803 # v6, Node 24
         with:
           persist-credentials: false
+      - name: Static source SEO inventory
+        run: python3 scripts/source-seo-audit.py
       - name: Audit deployed pages and legacy redirects
         shell: bash
         run: |
@@ -156,7 +158,31 @@ jobs:
               raise SystemExit("Invalid repository sitemap")
           print("Expected repository sitemap URLs:", len(expected))
           def analytics_ok(html):
-              return html.count(ANALYTICS_TAG) == 1 and "googletagmanager.com" not in html and "gtag(" not in html
+              class ScriptCheck(HTMLParser):
+                  def __init__(self):
+                      super().__init__()
+                      self.tags = []
+                  def handle_starttag(self, tag, attrs):
+                      if tag == "script":
+                          self.tags.append(dict(attrs))
+              parser = ScriptCheck()
+              parser.feed(html)
+              tags = [a for a in parser.tags if a.get("id") == "rajkot-analytics" or urllib.parse.urlsplit(a.get("src") or "").path == "/assets/analytics-consent.js"]
+              if len(tags) != 1:
+                  return False
+              a = tags[0]
+              src = urllib.parse.urlsplit(a.get("src") or "")
+              return (a.get("id") == "rajkot-analytics" and not src.scheme and not src.netloc
+                      and src.path == "/assets/analytics-consent.js" and not src.fragment
+                      and "defer" in a and "async" not in a
+                      and "googletagmanager.com" not in html and "gtag(" not in html)
+          for fixture, wanted in [(ANALYTICS_TAG, True), (ANALYTICS_TAG.replace(".js", ".js?v=4"), True),
+                                  (ANALYTICS_TAG * 2, False), ("", False),
+                                  (ANALYTICS_TAG.replace(" defer", ""), False),
+                                  (ANALYTICS_TAG.replace("/assets/", "https://example.com/assets/"), False)]:
+              if analytics_ok(fixture) != wanted:
+                  raise SystemExit("Analytics integration regression test failed")
+          print("Analytics integration regression tests passed: 6")
           for u in expected:
               source = source_file(u)
               if not source or not analytics_ok(source.read_text(encoding="utf-8")):
