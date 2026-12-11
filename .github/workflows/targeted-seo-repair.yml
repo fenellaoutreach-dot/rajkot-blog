@@ -1,0 +1,37 @@
+name: Targeted SEO repairs
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'scripts/repair-existing-seo.py'
+permissions:
+  contents: write
+concurrency:
+  group: seo-repair-main
+  cancel-in-progress: false
+jobs:
+  repair:
+    runs-on: ubuntu-latest
+    timeout-minutes: 12
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          fetch-depth: 0
+      - name: Repair and audit
+        run: |
+          python3 scripts/repair-existing-seo.py
+          python3 scripts/publish-guard.py --self-test --base "$GITHUB_SHA"
+      - name: Commit validated HTML repairs
+        run: |
+          git diff --stat
+          git add -- '*.html'
+          if git diff --cached --quiet; then
+            echo "No HTML changes required"
+          else
+            git config user.name "Rajkot.blog SEO maintenance"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git commit -m "Repair existing breadcrumbs, missing metadata and qualified contextual links"
+            git push origin HEAD:main
+          fi
+      - name: Verify changed live pages
+        run: python3 scripts/publish-guard.py --live --base "$GITHUB_SHA"
