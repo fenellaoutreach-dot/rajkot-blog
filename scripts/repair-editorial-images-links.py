@@ -29,6 +29,13 @@ def addlink(source,target,prefix):
     if n!=1:raise ValueError("missing main")
     print("LINK",source,target)
 for x in LINKS:addlink(*x)
+# Add independently sourced alternate candidates when the initial file was already used.
+for pic in PICS:
+    if pic[0]=="colleges-in-rajkot-admissions-guide":pic[1]=["Marwadi University..jpg","Marwadi University.jpg"];pic[2]="Marwadi University in Rajkot; archival campus photograph, not confirmation of admission."
+    if pic[0]=="rajkot-municipal-complaint-registration-status-guide":pic[1]=["Dr. Babasaheb Ambedkar chowk - Rajkot - Gujarat - DSC001.jpg","Jam Tower - Rajkot - Gujarat-DSC 0005.jpg"];pic[2]="Archival view of a Rajkot city landmark; not a specific municipal complaint."
+    if pic[0]=="saurashtra-university-migration-certificate-online":pic[1]=["Ashoka University students at Convocation ceremony.jpg","BIET Graduation day.jpg"]
+    if pic[0]=="best-places-to-visit-in-rajkot":pic[1].extend(["Jam Tower - Rajkot - Gujarat-DSC 0001.jpg","Jam Tower - Rajkot - Gujarat-DSC 0002.jpg"])
+
 def read_http(u,maxbytes):
     with urlopen(Request(u,headers={"User-Agent":"RajkotBlogEditorialImageMaintenance/1.0 (https://rajkot.blog/contact/)","Accept":"*/*"}),timeout=20) as r:
         data=r.read(maxbytes+1)
@@ -131,7 +138,9 @@ for slug,names,caption in PICS:
             if not source or urlsplit(source).hostname!="commons.wikimedia.org":raise ValueError("invalid credit source")
             if item.get("width",0)<800:raise ValueError("insufficient original resolution")
             thumb=item.get("thumburl") or item.get("url")
-            if urlsplit(thumb).hostname!="upload.wikimedia.org":raise ValueError("unexpected image host")
+            if urlsplit(thumb).hostname not in ("upload.wikimedia.org","thumb.wikimedia.org"):
+                thumb=item.get("url","")
+            if urlsplit(thumb).hostname not in ("upload.wikimedia.org","thumb.wikimedia.org"):raise ValueError("unexpected image host: "+str(urlsplit(thumb).hostname))
             try:data=read_http(thumb,12_000_000)
             except Exception:
                 if item.get("size",0)>18_000_000:raise
