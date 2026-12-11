@@ -154,7 +154,7 @@ for slug,names,caption in PICS:
             w,h=im.size
             large=assetdir/(stem+".webp");small=assetdir/(stem+"-480.webp")
             im.save(large,"WEBP",quality=83,method=4);created.append(large)
-            sm=im.copy();sm.thumbnail((480,600),Image.Resampling.LANCZOS);sm.save(small,"WEBP",quality=78,method=4);created.append(small)
+            sm=im.copy();sm.thumbnail((480,1600),Image.Resampling.LANCZOS);sm.save(small,"WEBP",quality=78,method=4);created.append(small)
             if sm.width!=480:raise ValueError("unexpected thumbnail width")
             src="/"+str(large.relative_to(ROOT));ss="/"+str(small.relative_to(ROOT))
             credit=q(caption)+' <a href="'+q(source)+'">'+q(author or "Wikimedia Commons")+' / Wikimedia Commons</a> · <a href="'+q(licurl)+'">'+q(lic)+'</a>. Resized for display; card thumbnails may be cropped.'

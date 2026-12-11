@@ -237,7 +237,13 @@ def live_smoke(root,ref):
             p=parse(fetch(u));e=pages[u]
             if p.canon!=[u] or [norm(x) for x in p.h1]!=[norm(x) for x in e.h1] or p.titles!=e.titles or p.val("description")!=e.val("description"):return (u,"metadata differs from source")
             if [(tag,norm(t)) for tag,t in p.headings]!=[(tag,norm(t)) for tag,t in e.headings]:return (u,"headings differ from source")
-            if article(u) and (p.val("twitter:image:alt")!=e.val("twitter:image:alt") or p.val("og:image")!=e.val("og:image")):return (u,"social metadata differs")
+            if any(p.val(k)!=e.val(k) for k in SOCIAL):return (u,"social metadata differs from source")
+            if article(u):
+                if p.schemas!=e.schemas:return (u,"structured data differs from source")
+                relevant=lambda page:{urljoin(u,h) for h,follow in page.links if follow and local(urljoin(u,h)) and article(urljoin(u,h))}
+                if relevant(p)!=relevant(e):return (u,"article links differ from source")
+                photo_src=lambda page:[im.get("src") for im in page.images if urlsplit(im.get("src") or "").path!="/assets/rajkot-logo.svg"]
+                if photo_src(p)!=photo_src(e):return (u,"article images differ from source")
             return None
         except Exception as e:return (u,str(e))
     # Compare expected sitemap, not a cached HTTP 200 alone. Bounded retries for deployment.
