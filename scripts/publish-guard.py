@@ -40,7 +40,7 @@ class Page(HTMLParser):
         super().__init__(convert_charrefs=True)
         self.stack=[]; self.links=set(); self.images=[]; self.assets=set()
         self.meta=defaultdict(list); self.canon=[]; self.ids=Counter()
-        self.titles=[]; self.h1=[]; self.h1id=[]; self.main=[]; self.schemas=[]
+        self.titles=[]; self.h1=[]; self.h1id=[]; self.main=[]; self.schemas=[]; self.headings=[]
         self.width=0; self.card_links=[]; self.current_card=None; self.schema_buf=None
     def handle_starttag(self, tag, attrs):
         a=dict(attrs)
@@ -55,6 +55,7 @@ class Page(HTMLParser):
         if tag=="link" and "canonical" in (a.get("rel") or "").lower().split(): self.canon.append(a.get("href"))
         if tag=="title": self.titles.append("")
         if tag=="h1": self.h1.append("");self.h1id.append(a.get("id"))
+        if tag in ("h1","h2","h3","h4","h5","h6"): self.headings.append([tag,""])
         if tag=="script" and a.get("type")=="application/ld+json": self.schema_buf=""
         if tag=="article" and "card" in (a.get("class") or "").split(): self.current_card=""
         if tag=="a" and a.get("href"):
@@ -84,6 +85,7 @@ class Page(HTMLParser):
         tags=[x[0] for x in self.stack]
         if "title" in tags and self.titles:self.titles[-1]+=s
         if "h1" in tags and self.h1:self.h1[-1]+=s
+        if self.headings and self.headings[-1][0] in tags:self.headings[-1][1]+=s
         if self.schema_buf is not None:self.schema_buf+=s
         if "main" in tags and not {"script","style","nav"}&set(tags):self.main.append(s)
     def val(self,k):return self.meta.get(k,[""])[0]
@@ -119,6 +121,8 @@ def scan(root):
         p=pages[u]=parse(f.read_text(encoding="utf-8"))
         if p.canon!=[u]:bad("canonical",u)
         if len(p.h1)!=1 or not norm(p.h1[0]):bad("H1",u)
+        for heading,n in Counter(norm(t).casefold() for _,t in p.headings if norm(t)).items():
+            if n>1:bad("identical headings",u,heading)
         if u==BASE+"/" and (p.h1id!=["homepage-heading"] or [norm(x) for x in p.h1]!=[HOME_H1]):bad("homepage H1 contract",u)
         if len(p.titles)!=1 or not norm(p.titles[0]):bad("title",u)
         else:title_map[norm(p.titles[0]).casefold()].append(u)
@@ -212,6 +216,8 @@ def preflight(root,ref):
     summary("Fast publish guard",[f"- Sitemap pages: {len(pages)}",f"- New pages: {len(new_pages)}",f"- New structural defects: {len(new)}",
       f"- Existing findings retained for cleanup: {len(now-new)}",
       "- Current findings by type: "+json.dumps(dict(sorted(counts.items())))])
+    for i in sorted(now):
+        if i[0]=="identical headings":print("HEADING:",json.dumps(i,ensure_ascii=True))
     for i in sorted(new):print("BLOCK:",json.dumps(i,ensure_ascii=True))
     if new:raise SystemExit(1)
     return pages,files,changed
@@ -230,6 +236,7 @@ def live_smoke(root,ref):
         try:
             p=parse(fetch(u));e=pages[u]
             if p.canon!=[u] or [norm(x) for x in p.h1]!=[norm(x) for x in e.h1] or p.titles!=e.titles or p.val("description")!=e.val("description"):return (u,"metadata differs from source")
+            if [(tag,norm(t)) for tag,t in p.headings]!=[(tag,norm(t)) for tag,t in e.headings]:return (u,"headings differ from source")
             if article(u) and (p.val("twitter:image:alt")!=e.val("twitter:image:alt") or p.val("og:image")!=e.val("og:image")):return (u,"social metadata differs")
             return None
         except Exception as e:return (u,str(e))
@@ -260,6 +267,10 @@ def self_test():
         assert ("missing image dimensions",BASE+"/","/missing.png") in findings
         assert ("homepage H1 contract",BASE+"/","") not in findings
         assert ("missing metadata",BASE+"/","twitter:image:alt") in findings
+        (root/"index.html").write_text('<h1>Unique title</h1><h2>Repeated &amp; heading</h2><h3> repeated <span>&amp;</span> heading </h3><h4>Different</h4>')
+        findings,*_=scan(root)
+        assert ("identical headings",BASE+"/","repeated & heading") in findings
+        assert not any(i[0]=="identical headings" and i[2]=="different" for i in findings)
     print("Guard self-tests passed.")
 if __name__=="__main__":
     ap=argparse.ArgumentParser();ap.add_argument("--base");ap.add_argument("--live",action="store_true");ap.add_argument("--self-test",action="store_true")
