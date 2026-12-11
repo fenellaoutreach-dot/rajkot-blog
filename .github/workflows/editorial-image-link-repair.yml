@@ -1,0 +1,36 @@
+name: Editorial image and link repairs
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'scripts/repair-editorial-images-links.py'
+permissions:
+  contents: write
+concurrency:
+  group: seo-repair-main
+  cancel-in-progress: false
+jobs:
+  repair:
+    runs-on: ubuntu-latest
+    timeout-minutes: 25
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          fetch-depth: 0
+      - name: Prepare image encoder
+        run: python3 -m pip install Pillow
+      - name: Verify licenses, optimize images and audit
+        run: |
+          python3 scripts/repair-editorial-images-links.py
+          python3 scripts/publish-guard.py --self-test --base "$GITHUB_SHA"
+      - name: Commit validated repairs
+        run: |
+          git add -- '*.html' assets/editorial-repair
+          if ! git diff --cached --quiet; then
+            git config user.name "Rajkot.blog SEO maintenance"
+            git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+            git commit -m "Add editorial contextual links and replace verified duplicate images"
+            git push origin HEAD:main
+          fi
+      - name: Verify changed live pages
+        run: python3 scripts/publish-guard.py --live --base "$GITHUB_SHA"
