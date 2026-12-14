@@ -105,3 +105,5 @@ locs=re.findall(r"<loc>(.*?)</loc>",xml)
 assert len(locs)==len(set(locs))
 write("sitemap.xml",xml)
 print("SITEMAP",len(locs))
+
+# Retry with distinct workshop photograph.
