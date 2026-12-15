@@ -1,0 +1,642 @@
+[
+  {
+    "slug": "break-even-sales-calculator-small-shop-india",
+    "cat": "Business",
+    "title": "Break-Even Sales for a Small Shop: Formula, Units and Monthly Target",
+    "short": "Break-even sales",
+    "related": "how-to-start-small-business-in-rajkot",
+    "intro": "A shop can be busy and still fail to cover rent. Break-even identifies the sales volume at which total contribution pays for the monthly fixed costs; it is not the same as revenue or profit margin.",
+    "sections": [
+      [
+        "Separate fixed and variable expenses",
+        "Rent, fixed wages and subscriptions usually belong in the monthly fixed-cost bucket. Product purchase, per-sale packaging and transaction fees belong in variable cost. Allocate mixed expenses carefully instead of treating every bill as fixed."
+      ],
+      [
+        "Calculate the contribution per unit",
+        "Subtract variable cost from selling price. Divide fixed costs by that contribution and round up. When products differ, use a weighted contribution based on a realistic sales mix; a high-margin item that rarely sells should not dominate the forecast."
+      ],
+      [
+        "Example: a stationery shop",
+        "Monthly fixed costs are ₹30,000. A notebook sells for ₹100 and costs ₹65 including selling expenses. Contribution is ₹35, so 858 notebooks are needed to cover fixed costs. At 26 trading days that is approximately 33 notebooks a day. At 800 units the contribution is only ₹28,000."
+      ],
+      [
+        "Stress-test the target",
+        "If cost increases by ₹5, contribution falls to ₹30 and the target becomes 1,000 units. Record actual units each week and revise assumptions for returns and seasonal demand. Cash needed to buy stock in advance is separate from the break-even calculation."
+      ]
+    ],
+    "visual": [
+      "Fixed cost: ₹30,000",
+      "Contribution: ₹35",
+      "Break-even: 858 units"
+    ],
+    "kind": "diagram"
+  },
+  {
+    "slug": "retail-stock-reorder-point-safety-stock-india",
+    "cat": "Business",
+    "title": "Stock Reorder Point for Retail Shops: Safety Stock and Lead Time",
+    "short": "Reorder point",
+    "related": "rajkot-retail-shop-business-plan-budget-checklist",
+    "intro": "The reorder point answers when to place another purchase order, not how much stock to buy. It protects a retailer from running out while a supplier prepares and delivers an order.",
+    "sections": [
+      [
+        "Measure actual demand",
+        "Use sold units per trading day rather than the number ordered from suppliers. Remove obvious recording errors and separately flag festival or promotional spikes. Keep demand data for each SKU, including days when stock was unavailable."
+      ],
+      [
+        "Allow for delivery time",
+        "Lead time begins when an order is placed and ends when usable stock is received. Use the typical delivery period and consider its variation. Add a safety-stock buffer appropriate to unpredictable demand and supplier reliability."
+      ],
+      [
+        "Example: a grocery item",
+        "A shop sells 12 packets daily. A supplier takes four days and the owner keeps 18 packets as safety stock. Reorder point equals 12 × 4 + 18 = 66 packets. At 66 units of inventory position, place an order. Inventory position includes outstanding purchases minus commitments, not just shelf stock."
+      ],
+      [
+        "Monitor the buffer",
+        "If a delivery takes six days rather than four, 66 units may not cover normal demand. Reassess using observed late deliveries. Do not hold excessive short-life stock merely to avoid a stockout. Set a separate order quantity that respects expiry, cash and storage."
+      ]
+    ],
+    "visual": [
+      "Daily demand: 12",
+      "Lead time: 4 days",
+      "Reorder at: 66"
+    ],
+    "kind": "diagram"
+  },
+  {
+    "slug": "abc-inventory-analysis-small-retail-shop-india",
+    "cat": "Business",
+    "title": "ABC Inventory Analysis: How Small Retailers Prioritise Stock",
+    "short": "ABC stock analysis",
+    "related": "rajkot-retail-shop-business-plan-budget-checklist",
+    "intro": "Not every item deserves the same management attention. ABC analysis ranks products by annual consumption value, helping a retailer decide which items merit tighter review and more accurate records.",
+    "sections": [
+      [
+        "Build the worksheet",
+        "List SKU, annual units sold and unit procurement cost. Multiply the last two columns. Sort descending by annual consumption value and calculate the cumulative percentage of the total. Keep discontinued products separate."
+      ],
+      [
+        "Assign useful categories",
+        "A items account for a large share of value; B items sit in the middle; C items account for a smaller share. There is no mandatory percentage boundary for a shop. Choose cut-offs that make operational sense and document them."
+      ],
+      [
+        "Example: three product lines",
+        "A mixer sells 100 units at ₹2,000 procurement cost, generating ₹200,000 annual consumption value. A utensil sells 500 at ₹200, generating ₹100,000. A clip sells 1,000 at ₹10, generating ₹10,000. Total ₹310,000; the mixer alone represents about 64.5%."
+      ],
+      [
+        "Turn classification into action",
+        "Count A items more frequently, monitor their supplier lead times and investigate variances. C items can use simpler reviews, but low-value essential items may still deserve a safety buffer. Reclassify when costs or demand change; this is not a measure of profit."
+      ]
+    ],
+    "visual": [
+      "Rank by annual value",
+      "Review A frequently",
+      "Recheck seasonally"
+    ],
+    "kind": "diagram"
+  },
+  {
+    "slug": "daily-cash-register-reconciliation-small-shop-india",
+    "cat": "Business",
+    "title": "Daily Cash Register Reconciliation: A Closing Checklist for Small Shops",
+    "short": "Cash reconciliation",
+    "related": "upi-merchant-qr-code-small-business-india-payments",
+    "intro": "Daily cash reconciliation helps identify missing receipts, change errors and payment-method mistakes before several days of transactions become difficult to reconstruct.",
+    "sections": [
+      [
+        "Start with opening float",
+        "Record the amount of physical cash in the drawer when the shop opens. Keep change money distinct from cash received from sales. Record owner withdrawals and petty expenses immediately with a reason and receipt."
+      ],
+      [
+        "Separate payment channels",
+        "Cash, UPI, card and credit sales should be recorded separately. A UPI payment is not cash in the till. Compare electronic transactions with the payment provider and later bank settlement, including reversals and fees."
+      ],
+      [
+        "Example: evening closing",
+        "Opening float ₹2,000 plus cash sales ₹8,400 minus cash refunds ₹300 and documented expenses ₹600 gives expected cash of ₹9,500. Counted cash is ₹9,450: a ₹50 shortage. Investigate the receipts rather than silently entering an adjustment."
+      ],
+      [
+        "Keep an audit trail",
+        "Record expected amount, counted amount, difference, reason if known and the person checking. Deposit excess cash according to your own secure procedure. An unresolved discrepancy is not evidence of theft; investigate recording and counting errors first."
+      ]
+    ],
+    "visual": [
+      "Opening: ₹2,000",
+      "Expected: ₹9,500",
+      "Difference: -₹50"
+    ],
+    "kind": "diagram"
+  },
+  {
+    "slug": "supplier-quotation-comparison-landed-cost-india",
+    "cat": "Business",
+    "title": "Supplier Quotation Comparison: Calculate Landed Cost Before Ordering",
+    "short": "Compare supplier quotes",
+    "related": "rajkot-engineering-suppliers-sourcing-checklist",
+    "intro": "The lowest quoted item price can become the most expensive option after freight, defects, packaging and minimum order quantities are taken into account. Compare offers on the same basis.",
+    "sections": [
+      [
+        "Request equivalent specifications",
+        "Give suppliers the same drawing or product specification, quantity, packaging requirements, delivery point and acceptable tolerances. Ask which taxes and charges are included, how long the quotation is valid, and what happens to rejected items."
+      ],
+      [
+        "Calculate cost per usable item",
+        "Combine the applicable procurement, delivery and other non-recoverable costs, then divide by expected usable quantity. Do not treat recoverable tax as a permanent cost without checking your accounting treatment. Avoid guessing defect rates; start with inspected samples."
+      ],
+      [
+        "Example: two fastener quotes",
+        "Supplier A charges ₹9,000 for 1,000 pieces plus ₹600 freight; 960 pieces are usable. Cost is ₹10 per usable piece. Supplier B charges ₹9,300 plus ₹200 freight; 990 pieces are usable, about ₹9.60 each. B has a higher basic price but lower example landed cost."
+      ],
+      [
+        "Include non-price risks",
+        "Compare delivery reliability, payment terms and replacement support. Trial a small order where feasible before committing to a large quantity. Preserve written quotations and inspection records for future negotiation."
+      ]
+    ],
+    "visual": [
+      "Quote A: ₹10 usable",
+      "Quote B: ₹9.60 usable",
+      "Compare like-for-like"
+    ],
+    "kind": "diagram"
+  },
+  {
+    "slug": "purchase-order-goods-receipt-three-way-match-india",
+    "cat": "Business",
+    "title": "Purchase Order, Goods Receipt and Invoice: Three-Way Matching for Small Firms",
+    "short": "Three-way matching",
+    "related": "rajkot-manufacturing-business-quality-control-guide",
+    "intro": "A three-way match is an operational check between what a business ordered, what it accepted and what the supplier billed. It helps prevent duplicate payments and disputes about short deliveries.",
+    "sections": [
+      [
+        "Create a purchase order",
+        "Give the order a unique number and specify item, quantity, agreed price, delivery date and acceptance requirements. Keep revisions rather than editing the original without a record."
+      ],
+      [
+        "Record actual receipt",
+        "When goods arrive, record received quantity, shortages and inspection result in a goods receipt note. Separate rejected material from usable stock and contact the supplier about replacements or credit notes."
+      ],
+      [
+        "Example: packaging order",
+        "The order is for 500 boxes at ₹20 each. The warehouse accepts 480; the invoice charges all 500. The 20-box difference is ₹400 before applicable taxes. Hold the disputed portion under the agreed payment process and ask for correction or documented completion."
+      ],
+      [
+        "Approve and prevent repeats",
+        "Match the supplier invoice number, order reference, accepted quantity and agreed rates. Check that it has not already been paid. Assign responsibility for resolving exceptions and preserve the original documents. This is an internal control, not a substitute for statutory accounting requirements."
+      ]
+    ],
+    "visual": [
+      "Purchase order",
+      "Goods receipt",
+      "Invoice approval"
+    ],
+    "kind": "diagram"
+  },
+  {
+    "slug": "working-capital-cycle-inventory-receivables-payables-india",
+    "cat": "Business",
+    "title": "Working Capital Cycle: Inventory Days, Receivable Days and Payable Days",
+    "short": "Cash conversion cycle",
+    "related": "cgtmse-credit-guarantee-msme-loan-india-guide",
+    "intro": "A profitable firm can run short of cash when it pays suppliers long before customers pay. The cash conversion cycle estimates the number of days money is tied up in operating activity.",
+    "sections": [
+      [
+        "Calculate each period consistently",
+        "Inventory days can be estimated from average inventory divided by cost of goods sold per day. Receivable days use average trade receivables divided by credit sales per day. Payable days use average trade payables divided by relevant purchases per day. Use the same period and suitable accounting figures."
+      ],
+      [
+        "Combine the three measures",
+        "Cash conversion cycle is inventory days plus receivable days minus payable days. A positive figure suggests money is tied up for that period; a negative figure can occur when customers pay before supplier obligations fall due."
+      ],
+      [
+        "Example: a component workshop",
+        "Inventory is held 35 days, buyers pay after 45 days on average, and suppliers allow 20 days. The cycle is 60 days. At ₹5,000 of illustrative daily operating outflows, two months corresponds to roughly ₹300,000, but actual funding needs depend on the timing of all cash flows."
+      ],
+      [
+        "Find the bottleneck",
+        "A shorter inventory cycle may free cash without pressuring customers. Review slow-moving stock and invoice errors before negotiating payment terms. Do not delay agreed supplier payments just to improve a metric. Build a weekly cash forecast for actual decisions."
+      ]
+    ],
+    "visual": [
+      "Inventory 35 days",
+      "Receivables 45",
+      "Cycle 60 days"
+    ],
+    "kind": "diagram"
+  },
+  {
+    "slug": "invoice-aging-report-small-business-india",
+    "cat": "Business",
+    "title": "Invoice Ageing Report: Track Overdue Customer Payments",
+    "short": "Receivables ageing",
+    "related": "msme-samadhaan-delayed-payment-invoice-india-guide",
+    "intro": "A receivables ageing report turns a long list of customer balances into a clear collection schedule. It shows what is due now and what has become overdue, without confusing an unpaid invoice with an overdue one.",
+    "sections": [
+      [
+        "Use contractual due dates",
+        "Record invoice number, buyer, invoice date, agreed due date, original amount, receipts and balance. Age each open balance by days since its due date; do not use invoice date unless you explicitly want a different report."
+      ],
+      [
+        "Group outstanding amounts",
+        "Separate not-yet-due invoices from 1–30, 31–60 and over-60-day overdue balances. Partial payments reduce the remaining balance; unapplied receipts need investigation before the report is sent to sales staff."
+      ],
+      [
+        "Example: three balances",
+        "₹20,000 due next week is current. ₹15,000 due 12 days ago belongs in 1–30 days. ₹8,000 due 48 days ago belongs in 31–60 days. Total outstanding is ₹43,000 but overdue is only ₹23,000."
+      ],
+      [
+        "Use the report fairly",
+        "Prioritise disputed invoices, large balances and repeated delays. Contact the buyer with specific invoice details and a courteous payment request. Keep delivery acceptance evidence and do not publish private customer information. Separate disputed debts from routine collection targets."
+      ]
+    ],
+    "visual": [
+      "Current ₹20,000",
+      "Overdue ₹23,000",
+      "Total ₹43,000"
+    ],
+    "kind": "diagram"
+  },
+  {
+    "slug": "small-business-rolling-13-week-cash-flow-forecast-india",
+    "cat": "Business",
+    "title": "13-Week Cash Flow Forecast for Small Businesses: A Practical Template",
+    "short": "13-week cash forecast",
+    "related": "small-savings-emergency-fund-india-guide",
+    "intro": "A 13-week rolling forecast predicts when cash is likely to enter and leave the business. It is useful for identifying a shortage before payroll, supplier or rent payments become due.",
+    "sections": [
+      [
+        "Build weekly columns",
+        "Start with verified available cash and expected collections by week. Separate confirmed receipts from uncertain orders. Add supplier payments, wages, rent, taxes, loan instalments and other actual cash obligations; non-cash depreciation does not belong here."
+      ],
+      [
+        "Calculate the closing balance",
+        "Opening cash plus receipts minus payments gives closing cash, which becomes the next week's opening balance. Update the first week using actual figures, then add a fresh week at the end."
+      ],
+      [
+        "Example: a week with shortfall risk",
+        "Opening balance ₹45,000, expected customer receipts ₹30,000, supplier payments ₹40,000 and wages ₹25,000 leave ₹10,000. If the ₹30,000 receipt slips, closing cash becomes negative ₹20,000. Address this possibility before the payment deadline."
+      ],
+      [
+        "Prepare realistic scenarios",
+        "Create a base case and a delayed-collection case. Track the lowest weekly balance and a minimum reserve. Confirm supplier and buyer dates instead of assuming they will change. If borrowing is considered, obtain actual costs and independent professional guidance."
+      ]
+    ],
+    "visual": [
+      "Start ₹45k",
+      "Receipts ₹30k",
+      "Close ₹10k"
+    ],
+    "kind": "diagram"
+  },
+  {
+    "slug": "returns-reserve-ecommerce-seller-india",
+    "cat": "Business",
+    "title": "E-commerce Returns Reserve: Budget for Refunds, Reverse Shipping and Damage",
+    "short": "Returns reserve",
+    "related": "online-seller-profit-margin-calculation-india",
+    "intro": "Online sellers should estimate the cost of returns separately from the headline selling margin. A refunded order may also create shipping, handling or damaged-stock expenses.",
+    "sections": [
+      [
+        "Record return reasons",
+        "Distinguish buyer cancellations, delivery failures, damaged arrivals and post-delivery returns. Track the actual selling channel and its terms. A return that is resold at full value has different economics from one that must be discarded."
+      ],
+      [
+        "Calculate net loss per return",
+        "Include non-refundable outbound costs, reverse freight, inspection and net loss of inventory value. Exclude amounts already counted elsewhere. A refund reverses revenue; do not count refunded revenue twice as an expense."
+      ],
+      [
+        "Example: 100 shipments",
+        "Suppose 8 orders return and net additional loss is ₹120 each after stock recovery. A ₹960 reserve across 100 shipped orders is ₹9.60 per shipment. If the loss rises to ₹200, the reserve becomes ₹16 per shipment. This is a planning estimate, not a platform tariff."
+      ],
+      [
+        "Reduce avoidable returns",
+        "Review photos, size charts, packing and product descriptions. Inspect returned goods and record whether they can be resold safely. Recalculate after each month's settlements; use different reserves for high-return and low-return products."
+      ]
+    ],
+    "visual": [
+      "100 orders",
+      "8 returns",
+      "Reserve ₹9.60/order"
+    ],
+    "kind": "diagram"
+  },
+  {
+    "slug": "product-bundle-pricing-small-retailer-india",
+    "cat": "Business",
+    "title": "Product Bundle Pricing: Set a Discount Without Losing Contribution",
+    "short": "Bundle pricing",
+    "related": "online-seller-profit-margin-calculation-india",
+    "intro": "A bundle can make a purchase easier for customers, but a discount that ignores product costs can erase contribution. Start by measuring the combined economics, not by picking an attractive round price.",
+    "sections": [
+      [
+        "Add costs for the bundle",
+        "Calculate purchase costs for all included items, plus packaging, applicable transaction expenses and any additional delivery cost. Compare the bundle with the same items sold separately on the same basis."
+      ],
+      [
+        "Choose a contribution floor",
+        "Decide how much contribution is required to support overheads. Subtract variable costs from the proposed bundle price. The result should be compared with standalone contribution and the expected increase in sales, not only the advertised discount."
+      ],
+      [
+        "Example: gift pack",
+        "Two items sell separately for ₹180 and ₹120. Combined variable cost is ₹190 including the bundle's packaging. At ₹270, the customer saves ₹30 against ₹300 and contribution is ₹80. At ₹220, contribution falls to ₹30. Both discounts are different commercial choices."
+      ],
+      [
+        "Check stock and customer clarity",
+        "State precisely which sizes and quantities are included and whether substitutions are allowed. Avoid misleading reference prices and ensure applicable labelling is correct. Measure whether bundles increase net contribution or simply replace full-price purchases."
+      ]
+    ],
+    "visual": [
+      "Separate price ₹300",
+      "Bundle ₹270",
+      "Contribution ₹80"
+    ],
+    "kind": "diagram"
+  },
+  {
+    "slug": "wholesale-retail-pack-size-price-per-unit-india",
+    "cat": "Business",
+    "title": "Pack Size Comparison: Calculate Price Per Gram, Litre or Piece",
+    "short": "Unit-price comparison",
+    "related": "packaged-product-label-mrp-small-sellers-india",
+    "intro": "Pack sizes can make two products look incomparable even when they serve the same purpose. Unit price converts the total cost into a common quantity, allowing buyers and shopkeepers to compare offers.",
+    "sections": [
+      [
+        "Choose the correct base unit",
+        "Use kilograms for comparable dry goods, litres for comparable liquids, or pieces for identical products. Convert grams to kilograms or millilitres to litres before dividing. Do not compare concentrated and ready-to-use products as if they were identical."
+      ],
+      [
+        "Use actual payable amount",
+        "Include relevant delivery costs if comparing delivered orders. Subtract only discounts that actually apply. A bulk pack may be cheaper per unit but cost more upfront and create waste if it expires."
+      ],
+      [
+        "Example: two flour packs",
+        "A 750 g pack costs ₹48, equivalent to ₹64/kg. A 2 kg pack costs ₹118, equivalent to ₹59/kg. The larger pack saves ₹5 per kg if all is used. If one-quarter is wasted, the effective cost per usable kilogram becomes approximately ₹78.67."
+      ],
+      [
+        "Apply the result carefully",
+        "Check product quality, net quantity, expiry and storage. For retailer purchases, use usable units after damage or spoilage. Keep unit price separate from legally required label information; this is a comparison tool rather than a compliance ruling."
+      ]
+    ],
+    "visual": [
+      "750 g: ₹64/kg",
+      "2 kg: ₹59/kg",
+      "Check waste"
+    ],
+    "kind": "diagram"
+  },
+  {
+    "slug": "retail-shelf-stock-count-cycle-counting-india",
+    "cat": "Business",
+    "title": "Cycle Counting for Retail Shops: Check Stock Without Closing the Store",
+    "short": "Cycle counting",
+    "related": "rajkot-retail-shop-business-plan-budget-checklist",
+    "intro": "A cycle count checks a small selection of products at regular intervals rather than counting everything only at year end. The aim is to improve inventory accuracy while the shop continues operating.",
+    "sections": [
+      [
+        "Choose a counting schedule",
+        "Identify valuable, fast-moving and error-prone items. Count them more often than stable low-risk items. Assign a person and a time when transactions can be controlled; record movements during the count."
+      ],
+      [
+        "Count independently",
+        "Use a blind count where the counter does not see the expected quantity. Count shelves, storeroom and items awaiting dispatch separately. Verify barcodes and pack sizes before entering totals."
+      ],
+      [
+        "Example: a stock variance",
+        "The record shows 84 units but the physical count finds 79. The five-unit difference needs investigation: check a recent sale, transfer, damaged stock and pack-size errors. Recount before approving an adjustment."
+      ],
+      [
+        "Investigate causes, not just balances",
+        "Track repeated differences by item and process. Correct the underlying issue, such as unsynchronised online sales or unlabeled damaged goods. Do not assume every shortage is theft. Preserve approvals and an adjustment log."
+      ]
+    ],
+    "visual": [
+      "Select",
+      "Count",
+      "Investigate"
+    ],
+    "kind": "diagram"
+  },
+  {
+    "slug": "small-workshop-machine-downtime-log-india",
+    "cat": "Business",
+    "title": "Machine Downtime Log: Measure Lost Production Time in a Small Workshop",
+    "short": "Downtime tracking",
+    "related": "rajkot-manufacturing-business-quality-control-guide",
+    "intro": "Downtime records can reveal whether a workshop loses productive time to breakdowns, waiting for material or setup. A consistent record is more useful than a vague claim that a machine was idle all day.",
+    "sections": [
+      [
+        "Set a measurement boundary",
+        "Define planned production time for each machine and shift. Distinguish planned breaks from unexpected stoppages. Record start and end times, machine identifier and reason code, with a short factual description."
+      ],
+      [
+        "Calculate availability",
+        "If planned production time is 420 minutes and unplanned downtime is 60 minutes, running time is 360 minutes. Availability is 360 divided by 420, approximately 85.7%. This is not full OEE, which also considers performance and quality."
+      ],
+      [
+        "Example: recurring causes",
+        "A shift has 25 minutes waiting for material, 20 minutes for adjustment and 15 minutes breakdown. Material waiting is the largest category in this example. Discuss scheduling and replenishment before assuming new machinery is necessary."
+      ],
+      [
+        "Improve safely",
+        "Review patterns weekly and ask trained staff to investigate causes. Never bypass guards or carry out unsafe repair work to improve the metric. Planned maintenance should remain visible rather than being hidden from the schedule."
+      ]
+    ],
+    "visual": [
+      "Planned 420 min",
+      "Running 360 min",
+      "Availability 85.7%"
+    ],
+    "kind": "diagram"
+  },
+  {
+    "slug": "production-batch-yield-scrap-rate-calculation-india",
+    "cat": "Business",
+    "title": "Production Batch Yield and Scrap Rate: A Small Factory Calculation",
+    "short": "Batch yield",
+    "related": "rajkot-manufacturing-business-quality-control-guide",
+    "intro": "Batch yield measures how much usable output comes from a defined production batch. It helps a workshop distinguish manufacturing losses from sales problems and compare process stability.",
+    "sections": [
+      [
+        "Define inputs and outputs",
+        "Use consistent units, such as pieces or kilograms. Record the batch identifier, total units processed, acceptable first-pass units, reworked units and unrecoverable scrap. Do not mix returned goods from a different batch into the denominator."
+      ],
+      [
+        "Calculate separate measures",
+        "First-pass yield is acceptable units without rework divided by processed units. Final yield may include units successfully reworked. Scrap rate measures unrecoverable units divided by processed units. The distinction prevents rework from being hidden."
+      ],
+      [
+        "Example: 500 pieces",
+        "470 pass first time, 20 are repaired successfully and 10 are scrapped. First-pass yield is 94%; final yield is 98%; scrap rate is 2%. If rework takes substantial labour, the final yield alone understates the operational problem."
+      ],
+      [
+        "Find a specific cause",
+        "Record the defect category, operation, material lot and inspection method. Compare similar batches and ask qualified staff to verify the suspected cause. Do not change tolerances to improve a reported yield; acceptance criteria must follow the actual specification."
+      ]
+    ],
+    "visual": [
+      "First-pass 94%",
+      "Final 98%",
+      "Scrap 2%"
+    ],
+    "kind": "diagram"
+  },
+  {
+    "slug": "5s-workshop-organisation-checklist-india",
+    "cat": "Business",
+    "title": "5S Workshop Organisation: A Practical Checklist for Small Manufacturers",
+    "short": "5S workplace organisation",
+    "related": "rajkot-industrial-areas-manufacturing-guide",
+    "intro": "5S is a workplace organisation method: sort, set in order, shine, standardise and sustain. It is not simply a one-day cleaning activity. The objective is to make tools easier to find and problems easier to notice.",
+    "sections": [
+      [
+        "Sort and arrange",
+        "Review what is needed at the workstation. Label items awaiting a decision rather than throwing away unfamiliar equipment. Store frequently used tools in defined places; keep heavy or hazardous items in suitable storage."
+      ],
+      [
+        "Clean and standardise",
+        "Assign responsibility for routine housekeeping and visual checks. Create a simple photo or layout reference for the intended workstation condition. Cleaning must follow machine isolation and other workplace safety procedures."
+      ],
+      [
+        "Example: a tool cabinet",
+        "A team searches for the same measuring instrument several times a shift. A labelled storage position and sign-out method can reduce searching. Measure retrieval time before and after the change rather than claiming an unverified productivity improvement."
+      ],
+      [
+        "Sustain and review",
+        "Use a short weekly inspection with specific observations, owners and deadlines. Discuss the reason for repeated problems. The Ministry of MSME's Lean initiative includes productivity and resource-efficiency improvements; see <a href=\"https://lean.msme.gov.in/Home/Objective\">official scheme objectives</a> for context. This checklist does not determine scheme eligibility."
+      ]
+    ],
+    "visual": [
+      "Sort",
+      "Set in order",
+      "Sustain"
+    ],
+    "kind": "diagram"
+  },
+  {
+    "slug": "job-work-costing-machine-hour-rate-india",
+    "cat": "Business",
+    "title": "Machine Hour Rate for Job Work: Calculate a Workshop Quotation",
+    "short": "Machine hour costing",
+    "related": "rajkot-engineering-suppliers-sourcing-checklist",
+    "intro": "A machine-hour estimate helps a workshop price job work by relating equipment and operating expenses to usable production time. It should not be confused with a universal market rate.",
+    "sections": [
+      [
+        "Estimate monthly machine expenses",
+        "Identify equipment depreciation or lease cost, relevant maintenance, power and allocated floor-space expense. Separate variable tooling and operator labour if they are charged independently. Avoid counting the same cost twice."
+      ],
+      [
+        "Use realistic billable hours",
+        "Machine availability is not always equal to billed time. Consider setup, maintenance and idle periods. Divide the relevant monthly costs by expected billable hours and update with actual experience."
+      ],
+      [
+        "Example: small machining job",
+        "Monthly machine costs are ₹36,000 and expected billable hours are 120, giving ₹300 per hour. A job uses 2.5 hours, so the machine component is ₹750. Add ₹250 material and tooling and ₹200 separate labour if not included; example cost is ₹1,200 before profit and applicable taxes."
+      ],
+      [
+        "Quote clearly",
+        "Specify quantity, drawings, acceptable tolerances, setup charges, material responsibility and delivery date. Ask for revised approval if the customer changes specifications. Recalculate when electricity use, machine utilisation or tooling changes."
+      ]
+    ],
+    "visual": [
+      "₹36,000 / 120 h",
+      "₹300 per hour",
+      "2.5 h = ₹750"
+    ],
+    "kind": "diagram"
+  },
+  {
+    "slug": "small-business-customer-complaint-register-india",
+    "cat": "Business",
+    "title": "Customer Complaint Register: Record, Resolve and Learn From Product Problems",
+    "short": "Complaint register",
+    "related": "rajkot-small-business-digital-marketing-local-seo-guide",
+    "intro": "A complaint register gives a small business one place to track reported problems and promised follow-up. It is useful even when complaints arrive through calls, messaging apps and in-person visits.",
+    "sections": [
+      [
+        "Capture only necessary facts",
+        "Assign a case number and record date, order reference, issue, requested resolution and contact method. Collect only information needed to resolve the case. Avoid recording payment passwords, OTPs or unnecessary identity documents."
+      ],
+      [
+        "Define ownership and deadlines",
+        "Acknowledge the complaint, assign an owner and set a realistic follow-up time. Separate cases awaiting customer evidence from those awaiting supplier action. Record the agreed resolution and whether it was completed."
+      ],
+      [
+        "Example: wrong product delivered",
+        "A customer received a different size. Verify the original order and delivered item, check the applicable return terms and arrange the appropriate correction. Record whether replacement was dispatched and received. Do not mark the case closed merely because a message was sent."
+      ],
+      [
+        "Use recurring issues to improve",
+        "Review monthly counts by product and cause. Repeated picking errors may indicate poor labels or similar packaging. Handle personal information securely and offer clear escalation. India's <a href=\"https://consumerhelpline.gov.in/public/\">National Consumer Helpline</a> is a separate consumer grievance channel."
+      ]
+    ],
+    "visual": [
+      "Log case",
+      "Assign owner",
+      "Confirm resolution"
+    ],
+    "kind": "diagram"
+  },
+  {
+    "slug": "small-shop-weekly-sales-dashboard-template-india",
+    "cat": "Business",
+    "title": "Weekly Sales Dashboard for a Small Shop: Five Useful Metrics",
+    "short": "Weekly sales dashboard",
+    "related": "rajkot-retail-shop-business-plan-budget-checklist",
+    "intro": "A simple weekly dashboard should support operational decisions rather than overwhelm a shopkeeper with charts. A few consistently measured indicators are enough to reveal changes in demand, stock and customer activity.",
+    "sections": [
+      [
+        "Capture the core figures",
+        "Record net sales after returns, transaction count, average basket value, sold units and stockout observations. Use the same weekly boundary and separate cash from electronic payment reconciliation."
+      ],
+      [
+        "Compute the basket value",
+        "Divide net sales by valid transactions. Decide how cancellations and returns are recorded and use that rule consistently. Compare with a similar previous period, accounting for holidays or promotion days."
+      ],
+      [
+        "Example: two weeks",
+        "Week A has ₹60,000 net sales over 300 transactions, an average of ₹200. Week B has ₹63,000 over 350 transactions, an average of ₹180. Revenue rose 5% while average basket fell 10%; more customers or smaller baskets may explain the change."
+      ],
+      [
+        "Act on evidence",
+        "Review product availability and promotion mix before drawing conclusions. Add a note describing one action and its owner. Do not publish customer-level data in a shared dashboard. Use margins separately if deciding whether the sales increase improved profitability."
+      ]
+    ],
+    "visual": [
+      "Net sales +5%",
+      "Transactions +16.7%",
+      "Basket -10%"
+    ],
+    "kind": "diagram"
+  },
+  {
+    "slug": "small-business-petty-cash-imprest-system-india",
+    "cat": "Business",
+    "title": "Petty Cash Imprest System: Control Small Business Expenses",
+    "short": "Petty cash imprest",
+    "related": "how-to-start-small-business-in-rajkot",
+    "intro": "Small cash expenses are easy to forget, especially transport, minor supplies and postage. An imprest system keeps a defined float and replenishes it against documented spending.",
+    "sections": [
+      [
+        "Set the float and rules",
+        "Choose an amount appropriate to routine approved expenses. Assign a custodian and decide which transactions require a receipt or separate approval. Keep business and personal spending distinct."
+      ],
+      [
+        "Maintain the voucher record",
+        "Record date, purpose, amount, approver and supporting receipt. Number vouchers and retain them with the cash record. Cash plus valid unreplenished vouchers should normally equal the authorised float."
+      ],
+      [
+        "Example: ₹5,000 float",
+        "There are vouchers for ₹1,250 transport, ₹600 stationery and ₹350 postage, totalling ₹2,200. Cash should be ₹2,800. Replenishing ₹2,200 returns the float to ₹5,000. If the actual count is different, investigate before approval."
+      ],
+      [
+        "Review the process",
+        "Reconcile regularly and have another person review where possible. Do not use petty cash to bypass purchase approval or conceal undocumented payments. If electronic payments replace cash, adapt the controls and keep a separate record."
+      ]
+    ],
+    "visual": [
+      "Float ₹5,000",
+      "Vouchers ₹2,200",
+      "Cash ₹2,800"
+    ],
+    "kind": "diagram"
+  }
+]
