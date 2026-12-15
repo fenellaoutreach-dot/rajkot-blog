@@ -22,6 +22,10 @@
       [
         "Stress-test the target",
         "If cost increases by ₹5, contribution falls to ₹30 and the target becomes 1,000 units. Record actual units each week and revise assumptions for returns and seasonal demand. Cash needed to buy stock in advance is separate from the break-even calculation."
+      ],
+      [
+        "Create a daily target sheet",
+        "Make columns for date, units, selling price, variable cost, contribution and cumulative contribution. Compare the cumulative total with fixed costs, not the cash balance. If the shop sells several product categories, create one row per category per day. A monthly total can hide several unprofitable product lines, so review the product mix before increasing a sales target."
       ]
     ],
     "visual": [
@@ -54,6 +58,10 @@
       [
         "Monitor the buffer",
         "If a delivery takes six days rather than four, 66 units may not cover normal demand. Reassess using observed late deliveries. Do not hold excessive short-life stock merely to avoid a stockout. Set a separate order quantity that respects expiry, cash and storage."
+      ],
+      [
+        "Decide the order size separately",
+        "Suppose the supplier sells only cartons of 24. When the reorder point is reached, compare ordering 48 or 72 with the available shelf space, current stock commitments and cash. The trigger does not force a particular quantity. Keep a column for the next confirmed delivery date and flag any product for which demand has changed after the order was placed."
       ]
     ],
     "visual": [
@@ -86,6 +94,10 @@
       [
         "Turn classification into action",
         "Count A items more frequently, monitor their supplier lead times and investigate variances. C items can use simpler reviews, but low-value essential items may still deserve a safety buffer. Reclassify when costs or demand change; this is not a measure of profit."
+      ],
+      [
+        "Create a useful monthly review",
+        "Add a separate column for supplier reliability and another for whether the item is essential to a service. A low-value replacement screw may stop a machine even if it belongs to C by consumption value. Mark critical exceptions for special treatment. Save the old classification to see which products moved between categories and why."
       ]
     ],
     "visual": [
@@ -118,6 +130,10 @@
       [
         "Keep an audit trail",
         "Record expected amount, counted amount, difference, reason if known and the person checking. Deposit excess cash according to your own secure procedure. An unresolved discrepancy is not evidence of theft; investigate recording and counting errors first."
+      ],
+      [
+        "Handle a split payment",
+        "A customer pays ₹600 cash and ₹400 by UPI for one ₹1,000 order. Record one sale but two payment entries. If the entire amount is entered in cash, the till will appear ₹400 short. Match the electronic reference with the payment app, then check the bank settlement when it arrives. Keep refund references alongside the original transaction."
       ]
     ],
     "visual": [
@@ -150,6 +166,10 @@
       [
         "Include non-price risks",
         "Compare delivery reliability, payment terms and replacement support. Trial a small order where feasible before committing to a large quantity. Preserve written quotations and inspection records for future negotiation."
+      ],
+      [
+        "Use a comparison sheet",
+        "Put supplier names across columns and compare specifications, accepted quantity, price validity, freight, payment date and warranty. If a quote omits a charge, leave it marked unknown instead of entering zero. For products made to order, confirm who pays for a failed sample and how changes to the drawing will affect the delivery and price."
       ]
     ],
     "visual": [
@@ -182,6 +202,10 @@
       [
         "Approve and prevent repeats",
         "Match the supplier invoice number, order reference, accepted quantity and agreed rates. Check that it has not already been paid. Assign responsibility for resolving exceptions and preserve the original documents. This is an internal control, not a substitute for statutory accounting requirements."
+      ],
+      [
+        "Deal with partial deliveries",
+        "If 20 boxes arrive two days later, record a second receipt against the same purchase order. Match the cumulative accepted quantity before approving the remaining amount. Do not overwrite the first receipt; preserving both dates makes it easier to reconcile inventory and answer a later supplier query. If goods are rejected, record their return separately."
       ]
     ],
     "visual": [
@@ -214,6 +238,10 @@
       [
         "Find the bottleneck",
         "A shorter inventory cycle may free cash without pressuring customers. Review slow-moving stock and invoice errors before negotiating payment terms. Do not delay agreed supplier payments just to improve a metric. Build a weekly cash forecast for actual decisions."
+      ],
+      [
+        "Distinguish average from peak needs",
+        "A 60-day cycle does not mean every month has the same cash deficit. If stock for a festival is purchased all at once, the cash requirement may peak before sales begin. Create a schedule of actual purchase and collection dates, and compare its lowest projected balance with the reserve available for the business."
       ]
     ],
     "visual": [
@@ -246,6 +274,10 @@
       [
         "Use the report fairly",
         "Prioritise disputed invoices, large balances and repeated delays. Contact the buyer with specific invoice details and a courteous payment request. Keep delivery acceptance evidence and do not publish private customer information. Separate disputed debts from routine collection targets."
+      ],
+      [
+        "Make a follow-up schedule",
+        "Add columns for last contact, promised payment date, outstanding dispute and next action. A buyer promising to pay on Friday should not receive the same automated reminder every day before that date. Review missed promises separately and record partial receipts immediately. Share the report only with people who need the information."
       ]
     ],
     "visual": [
@@ -278,6 +310,10 @@
       [
         "Prepare realistic scenarios",
         "Create a base case and a delayed-collection case. Track the lowest weekly balance and a minimum reserve. Confirm supplier and buyer dates instead of assuming they will change. If borrowing is considered, obtain actual costs and independent professional guidance."
+      ],
+      [
+        "Design the spreadsheet",
+        "Create one row for opening balance, receipts from confirmed invoices, other receipts, suppliers, wages, rent, debt payments and closing balance. Use a separate note column for assumptions. Highlight the week with the lowest closing balance. When an invoice moves to a later week, move its amount rather than duplicating it in both weeks."
       ]
     ],
     "visual": [
@@ -310,6 +346,10 @@
       [
         "Reduce avoidable returns",
         "Review photos, size charts, packing and product descriptions. Inspect returned goods and record whether they can be resold safely. Recalculate after each month's settlements; use different reserves for high-return and low-return products."
+      ],
+      [
+        "Measure the recovery value",
+        "If a returned item can be sold only for ₹150 instead of its previous expected ₹200, include the ₹50 reduction in inventory recovery alongside the applicable handling costs. Record items requiring inspection separately from sellable stock. Avoid treating a returned product as saleable until its condition and applicable safety requirements have been checked."
       ]
     ],
     "visual": [
@@ -342,6 +382,10 @@
       [
         "Check stock and customer clarity",
         "State precisely which sizes and quantities are included and whether substitutions are allowed. Avoid misleading reference prices and ensure applicable labelling is correct. Measure whether bundles increase net contribution or simply replace full-price purchases."
+      ],
+      [
+        "Compare an actual promotion",
+        "If 20 bundles sell at ₹80 contribution each, total contribution is ₹1,600. If the same customers would have bought the items separately at ₹110 contribution, the promotion may have reduced contribution by ₹600. Estimate incremental demand with a small trial and compare similar trading days before running the discount across the entire shop."
       ]
     ],
     "visual": [
@@ -374,6 +418,10 @@
       [
         "Apply the result carefully",
         "Check product quality, net quantity, expiry and storage. For retailer purchases, use usable units after damage or spoilage. Keep unit price separate from legally required label information; this is a comparison tool rather than a compliance ruling."
+      ],
+      [
+        "Compare concentrated products carefully",
+        "For a cleaning product, one bottle might make ten litres of usable solution while another is sold ready to use. Compare the cost per litre of usable solution only if the dilution instructions and intended use are equivalent. Include expiry and storage needs. Follow the manufacturer's instructions rather than inventing a stronger dilution to reduce costs."
       ]
     ],
     "visual": [
@@ -406,6 +454,10 @@
       [
         "Investigate causes, not just balances",
         "Track repeated differences by item and process. Correct the underlying issue, such as unsynchronised online sales or unlabeled damaged goods. Do not assume every shortage is theft. Preserve approvals and an adjustment log."
+      ],
+      [
+        "Run a count on one shelf first",
+        "Choose ten items and print their identifiers without quantities. Have one person count and another reconcile. Record every sale or restocking event that happens during the count so it can be applied at the same cutoff. Compare the difference again after a week to see whether the corrective action actually reduced errors."
       ]
     ],
     "visual": [
@@ -438,6 +490,10 @@
       [
         "Improve safely",
         "Review patterns weekly and ask trained staff to investigate causes. Never bypass guards or carry out unsafe repair work to improve the metric. Planned maintenance should remain visible rather than being hidden from the schedule."
+      ],
+      [
+        "Separate cause from duration",
+        "If a machine stopped twice for ten minutes because material was unavailable, record two events totalling twenty minutes. If another breakdown lasted twenty minutes, its duration is equal but its frequency differs. Both measures help prioritise action. Keep the original observations even after a later investigation changes the reason assigned to an event."
       ]
     ],
     "visual": [
@@ -470,6 +526,10 @@
       [
         "Find a specific cause",
         "Record the defect category, operation, material lot and inspection method. Compare similar batches and ask qualified staff to verify the suspected cause. Do not change tolerances to improve a reported yield; acceptance criteria must follow the actual specification."
+      ],
+      [
+        "Quantify the rework burden",
+        "If each of the twenty reworked pieces requires five extra minutes, the batch uses 100 minutes of additional labour. Record that effort separately from the ten scrapped pieces. This helps the workshop compare an investment in process stability with its current loss. Never use the calculation to justify selling an item that fails inspection."
       ]
     ],
     "visual": [
@@ -502,6 +562,10 @@
       [
         "Sustain and review",
         "Use a short weekly inspection with specific observations, owners and deadlines. Discuss the reason for repeated problems. The Ministry of MSME's Lean initiative includes productivity and resource-efficiency improvements; see <a href=\"https://lean.msme.gov.in/Home/Objective\">official scheme objectives</a> for context. This checklist does not determine scheme eligibility."
+      ],
+      [
+        "Prepare a one-page inspection",
+        "Use five rows for the five stages. Give each row an observable condition, such as whether measuring tools are in their assigned locations, and record an owner for each issue. A score is useful only if the inspection identifies the next action. Keep photos of the approved layout where employees can easily refer to them."
       ]
     ],
     "visual": [
@@ -534,6 +598,10 @@
       [
         "Quote clearly",
         "Specify quantity, drawings, acceptable tolerances, setup charges, material responsibility and delivery date. Ask for revised approval if the customer changes specifications. Recalculate when electricity use, machine utilisation or tooling changes."
+      ],
+      [
+        "Review an order after completion",
+        "If a job quoted for 2.5 hours takes four hours, compare the actual machine time with the estimate. Determine whether setup, material problems or a changed specification explains the difference. Review the quote before pricing the next similar job. Do not automatically add charges after work is complete unless the agreed commercial terms permit them."
       ]
     ],
     "visual": [
@@ -566,6 +634,10 @@
       [
         "Use recurring issues to improve",
         "Review monthly counts by product and cause. Repeated picking errors may indicate poor labels or similar packaging. Handle personal information securely and offer clear escalation. India's <a href=\"https://consumerhelpline.gov.in/public/\">National Consumer Helpline</a> is a separate consumer grievance channel."
+      ],
+      [
+        "Build a practical register",
+        "Create columns for case number, product, date opened, issue, assigned owner, promised update, resolution and closing date. Separate open cases from closed cases, then count the open cases that have passed their promised update. If the same fault appears frequently, examine a sample of cases before changing the product or supplier."
       ]
     ],
     "visual": [
@@ -598,6 +670,10 @@
       [
         "Act on evidence",
         "Review product availability and promotion mix before drawing conclusions. Add a note describing one action and its owner. Do not publish customer-level data in a shared dashboard. Use margins separately if deciding whether the sales increase improved profitability."
+      ],
+      [
+        "Add a stock availability measure",
+        "A weekly sales increase can conceal repeated shortages of a popular product. Keep a simple log of times a customer asks for an unavailable item and whether they accept an alternative. Compare this with the reorder schedule. This observation is not an exact lost-sales figure, but it can identify products worth investigating."
       ]
     ],
     "visual": [
@@ -630,6 +706,10 @@
       [
         "Review the process",
         "Reconcile regularly and have another person review where possible. Do not use petty cash to bypass purchase approval or conceal undocumented payments. If electronic payments replace cash, adapt the controls and keep a separate record."
+      ],
+      [
+        "Use a numbered voucher book",
+        "A blank voucher should have space for date, amount, purpose, recipient, receipt reference and approval. Record unused or cancelled numbers instead of discarding them without explanation. If a receipt cannot be obtained, apply the business's documented exception procedure. A different person should review replenishment when practical, particularly when the custodian also approves expenses."
       ]
     ],
     "visual": [

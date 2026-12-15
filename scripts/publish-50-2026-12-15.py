@@ -103,7 +103,7 @@ for a in DATA:
     a.update(src="/"+str(p.relative_to(ROOT)),width=w,height=h,remote=False)
     print("IMAGE",a["slug"],a["kind"],w,h,p.stat().st_size)
     a["body"]+='<p class="related">Continue with our <a href="/articles/'+a["related"]+'">related guide</a> for additional context.</p>'
-    if len(re.sub(r"<[^>]+>"," ",a["body"]).split())<180:raise ValueError("underdeveloped guide "+a["slug"])
+    if len(re.sub(r"<[^>]+>"," ",a["body"]).split())<225:raise ValueError("underdeveloped guide "+a["slug"])
 def photo(a,lazy):
     dims=' width="'+str(a["width"])+'" height="'+str(a["height"])+'"' if a["height"] else ''
     fallback=' onerror="this.onerror=null;this.src=\''+a["original"]+'\'"' if a["remote"] else ''
@@ -193,3 +193,5 @@ write("sitemap.xml",xml)
 print("SITEMAP",len(locs))
 
 # Retry with distinct workshop photograph.
+
+# Expanded practical sections after initial editorial gate.

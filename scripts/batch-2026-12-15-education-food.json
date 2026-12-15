@@ -22,6 +22,10 @@
       [
         "Next steps",
         "Record completed lessons and unresolved questions. Finish one course before enrolling in several more. The <a href=\"https://www.skillindiadigital.gov.in/\">official platform</a> also lists other opportunities; check their conditions separately. No account or individual course registration was tested."
+      ],
+      [
+        "Compare before you enrol",
+        "Make a two-column comparison of two courses. Write the practical task each course teaches, expected study hours, device requirements, assessment and published certificate conditions. If you have only a phone, check whether assignments require a computer before enrolling. Choose the course whose requirements match the tools and time you actually have."
       ]
     ],
     "visual": [
@@ -54,6 +58,10 @@
       [
         "Final review",
         "Adapt the skills to the vacancy, proofread names and dates and save a readable PDF unless a different format is requested. Test that text can be selected and contact details are correct. Do not invent employment, grades or certifications."
+      ],
+      [
+        "Tailor a project to the vacancy",
+        "For a stock assistant role, describe a relevant inventory exercise, not every unrelated school activity. For a trainee role, show the tools and safety awareness you actually learned. If a vacancy requests a particular qualification you do not have, state your real qualification rather than modifying its name. Keep a master resume and make a tailored copy."
       ]
     ],
     "visual": [
@@ -86,6 +94,10 @@
       [
         "Practice naturally",
         "Speak the answer aloud in roughly one or two minutes. Expect follow-up questions about your individual contribution. If the result was imperfect, explain what changed afterwards instead of inventing success. Avoid memorising a script word for word."
+      ],
+      [
+        "Practise with a partner",
+        "Ask a friend to listen for the difference between what the group did and what you did. Have them ask one follow-up about a decision and another about the result. Record which details were unclear, then shorten the background and improve the action section. Replace any unsupported numerical claim with a truthful description of the outcome."
       ]
     ],
     "visual": [
@@ -118,6 +130,10 @@
       [
         "Before starting",
         "Keep the written agreement, verify the reporting person and inform a trusted contact about travel arrangements. Do not submit sensitive documents until the organisation and need are verified. A certificate or internship does not guarantee a permanent job."
+      ],
+      [
+        "Ask about supervision",
+        "Send a short written question asking who will review your work, what equipment or software is required and how often feedback is provided. If the answer is unclear, request clarification before travelling or resigning from another activity. An unpaid offer may still involve considerable costs, so calculate transport, meals and equipment for the full period."
       ]
     ],
     "visual": [
@@ -150,6 +166,10 @@
       [
         "Extend the exercise",
         "Add a date column, use consistent categories and build a summary with one line per category. Do not accidentally include the summary itself in the data range. Use fictitious amounts when sharing practice files; actual personal expenses need not be public."
+      ],
+      [
+        "Try a second condition",
+        "Add a sixth expense of Books 70 on the next row and extend both ranges to include it. The Books total should become 270 and the grand total 550. Practice catching the common error of updating one formula's range but not the other. A table-based source range can reduce this problem when the software supports it."
       ]
     ],
     "visual": [
@@ -182,6 +202,10 @@
       [
         "Extend the analysis",
         "Add a payment-method or month field and compare totals by group. Avoid assuming a sales total equals profit: product costs and returns need separate fields. Remove customer names and account details from shared practice data."
+      ],
+      [
+        "Check a filtered result",
+        "Add a second field indicating cash or digital payment and assign each of the four transactions to a channel. Put this field in the pivot columns. The sum of the channel totals should still equal 450. If a filter is active, label the displayed subset so the reader does not confuse it with all sales."
       ]
     ],
     "visual": [
@@ -214,6 +238,10 @@
       [
         "Adjust from evidence",
         "Keep an error log with topic, mistake and correct reasoning. At the end of the week, move unresolved topics to the next plan. Maintain sleep and realistic breaks; a timetable is a tool, not a guarantee of exam results."
+      ],
+      [
+        "Keep a manageable error log",
+        "Use a small notebook with three columns: question, reason for the error and next review date. A mistake caused by forgetting a definition needs a different response from a calculation slip. Allocate the next session accordingly. If several tasks remain unfinished, reduce the number of topics rather than adding unrealistic late-night study blocks."
       ]
     ],
     "visual": [
@@ -246,6 +274,10 @@
       [
         "Academic integrity",
         "Cite sources, distinguish quotations from your own writing and describe your individual contribution. Never fabricate observations or copy a previous report. Remove personal details from submitted examples unless proper permission and a legitimate purpose exist."
+      ],
+      [
+        "Write a transparent limitation",
+        "A project using responses from 25 classmates cannot establish how all Indian students behave. State how participants were selected, what questions were asked and how many responses were excluded, if any. A limitation does not make a project useless; it defines what the evidence can support. Keep the data dictionary with the report."
       ]
     ],
     "visual": [
@@ -278,6 +310,10 @@
       [
         "Follow up respectfully",
         "Proofread the recipient address, subject and attachments. If no response arrives, a polite follow-up after a reasonable interval is appropriate. Do not repeatedly message every day or include private records unless requested through an authorised process."
+      ],
+      [
+        "Check the attachment",
+        "If you attach a two-page project proposal, give it a meaningful filename and check that it opens. In the message, state why the proposal is attached and what feedback you are requesting. If the institution has a formal application portal, follow that procedure rather than assuming an email substitutes for it."
       ]
     ],
     "visual": [
@@ -310,6 +346,10 @@
       [
         "Maintain the portfolio",
         "Test links and ensure exported files open without requiring private account access. Keep an editable original, publish a clean version and remove outdated contact details. Only claim projects you actually completed; a portfolio is evidence, not a substitute for genuine skills."
+      ],
+      [
+        "Show the validation step",
+        "For a sample sales dashboard, include a short note explaining how you verified the grand total against the source records and dealt with missing values. For a design portfolio, explain how you checked the layout on a smaller screen. This gives a reviewer evidence of your judgement, not just the appearance of the final output."
       ]
     ],
     "visual": [
@@ -342,6 +382,10 @@
       [
         "Serving and troubleshooting",
         "A wet middle needs additional cooking at moderate heat. A dense batter may need a little water before cooking. Serve with chutney. Cool leftovers promptly, refrigerate and reheat thoroughly; do not leave cooked moist food out for prolonged periods."
+      ],
+      [
+        "Adjust the batch depth",
+        "A shallow layer cooks more evenly than a deep tray. If you double the recipe, use two dishes rather than assuming the original cooking time will work for a thick centre. Test with a skewer and look for a set middle. If the top browns too early, reduce the heat slightly and continue until the centre is done."
       ]
     ],
     "visual": [
@@ -374,6 +418,10 @@
       [
         "Fix common problems",
         "Dense khaman can result from an old raising agent, delayed steaming or a batter too thick. A wet centre needs more steaming. Keep the hot steamer away from children and open the lid away from your face. Serve freshly prepared; refrigerate moist leftovers promptly."
+      ],
+      [
+        "Make a trial portion",
+        "For an unfamiliar fruit salt brand or steamer, prepare a small portion first to test the texture and cooking time. Do not increase the raising agent without checking its instructions. Add lemon juice and sweetened tempering gradually if preferred; too much liquid can leave the pieces soggy. Keep the tray level in the steamer."
       ]
     ],
     "visual": [
@@ -406,6 +454,10 @@
       [
         "Packing and variations",
         "Let steam escape before packing to avoid condensation. Thepla with yogurt or fresh leaves should not be treated as shelf-stable for several days. Keep perishable accompaniments chilled. Serve with pickle or fresh yogurt at home; adjust chilli for children."
+      ],
+      [
+        "Make a plain variation",
+        "If fresh methi is unavailable, a plain spiced thepla can be made without it; the dough may need a different quantity of water. Dried fenugreek has a stronger flavour and is not a volume-for-volume replacement. Roll a small test piece first. A hot but not smoking tawa helps prevent excessive drying while cooking."
       ]
     ],
     "visual": [
@@ -438,6 +490,10 @@
       [
         "Troubleshooting",
         "If too sweet, add a little sourness and unsweetened dal rather than more salt. If too thick, add water and bring to a simmer. Serve with rice and vegetables. Refrigerate leftovers promptly and reheat thoroughly. Check ingredient sensitivities, including asafoetida blends."
+      ],
+      [
+        "Adjust flavour at the end",
+        "A tomato that is naturally sour may require less tamarind than a mild tomato. Reserve part of the cooked plain dal before adding the sweet and sour ingredients; it can help correct an overly strong final batch. Taste after simmering because evaporation concentrates seasoning. Add the final lemon juice gradually rather than all at once."
       ]
     ],
     "visual": [
@@ -470,6 +526,10 @@
       [
         "Serve and adjust",
         "Serve with bajra rotla or roti and a cooling accompaniment. If the dish is too hot, add more plain potato or tomato rather than sugar alone. For a thicker coating, reduce uncovered over low heat. Refrigerate leftovers promptly; reheat until hot throughout."
+      ],
+      [
+        "Make the garlic flavour even",
+        "Crushed garlic distributes through the tomato masala more evenly than whole cloves. If using large potatoes, cut them to similar sizes so each piece cooks and absorbs seasoning at a similar rate. For a milder version, reduce chilli at the beginning and serve additional chilli separately. Keep enough gravy to prevent the masala from sticking."
       ]
     ],
     "visual": [
@@ -502,6 +562,10 @@
       [
         "Practical tips",
         "Keep unused sev dry in a sealed container and refrigerate leftover tomato base separately. Reheat the base before adding fresh sev. Serve with roti or rotla. This recipe is a home interpretation; packaged sev ingredients and allergens vary."
+      ],
+      [
+        "Choose the sev texture",
+        "Thin sev softens faster than thick sev. If you want leftovers, keep all the sev separate and add only to the serving you are about to eat. For a sweeter Gujarati-style sauce, add a small amount of jaggery after tasting the tomatoes. The same recipe can be served with rice, though the texture differs from a dry side dish."
       ]
     ],
     "visual": [
@@ -534,6 +598,10 @@
       [
         "Serve and solve problems",
         "If too thick, whisk in a little water and simmer again. If slightly lumpy, strain before final tempering where practical. Serve with khichdi or rice. Kadhi contains dairy and is perishable; refrigerate leftovers promptly and reheat thoroughly."
+      ],
+      [
+        "Prevent an overly sharp tempering",
+        "A small amount of fenugreek seed is enough; burnt seeds can make the whole kadhi bitter. Heat the tempering gently and remove it from the heat if the spices darken too quickly. When adding it to a hot liquid, pour carefully to avoid splatter. Taste the finished kadhi with its rice or khichdi accompaniment before increasing salt."
       ]
     ],
     "visual": [
@@ -566,6 +634,10 @@
       [
         "Serving and storage",
         "Serve hot with kadhi, vegetables or yogurt. If too watery, simmer uncovered; if too dry, add hot water and stir. Cooked rice and lentils need prompt cooling and refrigeration if kept for later. Do not use food left out for extended periods."
+      ],
+      [
+        "Scale the recipe for texture",
+        "For a softer texture, add extra hot water near the end and stir gently until the mixture reaches the desired consistency. For distinct grains, use a little less water and stop when both rice and dal are tender. Vegetables change the cooking time; cut them into small even pieces and cook thoroughly."
       ]
     ],
     "visual": [
@@ -598,6 +670,10 @@
       [
         "Storage and variations",
         "Prepare a small quantity to eat promptly; chill if not serving immediately. Omit onion for preferences or add grated carrot. Do not rely on lemon juice to sanitise contaminated produce. A kachumber side complements dal, rice or roti without being a complete meal on its own."
+      ],
+      [
+        "Keep serving portions fresh",
+        "If making salad for several people, chop only what is needed and keep the unseasoned vegetables chilled until serving. Mix a small first portion with lemon and salt to check the balance. A watery tomato can be drained before mixing. Use a separate clean spoon for each serving instead of returning used utensils to the bowl."
       ]
     ],
     "visual": [
@@ -630,6 +706,10 @@
       [
         "Troubleshooting and serving",
         "Cracked edges may indicate too little water or overly dry dough. Add a few drops and reshape. If the disc is difficult to transfer, make smaller pieces. Serve with sev tameta, dal or vegetables. If preparing for someone avoiding gluten, verify flour and equipment cross-contact separately."
+      ],
+      [
+        "Practise with a smaller disc",
+        "Beginners can shape a six-inch rotla before trying a larger one. Turn it carefully with a suitable spatula and check both sides. If the dough repeatedly breaks, knead a fresh small portion with a few drops of warm water. Keep cooked rotla covered briefly to reduce drying, and serve while warm."
       ]
     ],
     "visual": [
