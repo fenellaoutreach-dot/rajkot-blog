@@ -1,0 +1,31 @@
+name: Build second seven-article batch December 16
+on:
+  push:
+    branches: ['publish/dec16-seven-b']
+    paths: ['scripts/publish-seven-2026-12-16-b.py']
+permissions:
+  contents: write
+concurrency:
+  group: rajkot-dec16-seven-b
+  cancel-in-progress: false
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          fetch-depth: 0
+      - run: python3 -m pip install Pillow
+      - name: Build and validate article candidate
+        run: |
+          git fetch origin main
+          BASE=$(git rev-parse origin/main)
+          test "$(git rev-parse HEAD^)" = "$BASE"
+          python3 scripts/publish-seven-2026-12-16-b.py
+          git add -- '*.html' sitemap.xml assets/editorial-2026-12
+          python3 scripts/publish-guard.py --self-test --base "$BASE"
+          git config user.name "Rajkot.blog Editorial"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "Build five researched guides and two local news articles"
+          git push origin HEAD:refs/heads/publish/dec16-seven-b
