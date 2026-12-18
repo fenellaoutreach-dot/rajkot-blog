@@ -28,7 +28,7 @@ if not urls:
 with urlopen(Request(location,headers={'User-Agent':'RajkotBlog-IndexNow/1.0'}),timeout=20) as resp:
     if resp.status!=200 or resp.url!=location or resp.read().decode().strip()!=key:
         raise SystemExit('Live IndexNow key verification failed.')
-endpoint='https://api.indexnow.org/indexnow'
+endpoint='https://www.bing.com/indexnow'
 for i in range(0,len(urls),10000):
     chunk=urls[i:i+10000]
     data=json.dumps({'host':host,'key':key,'keyLocation':location,'urlList':chunk}).encode()
