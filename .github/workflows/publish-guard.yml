@@ -14,7 +14,7 @@ jobs:
   source:
     name: Source regression gate
     runs-on: ubuntu-latest
-    timeout-minutes: 5
+    timeout-minutes: 20
     steps:
       - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
         with:
@@ -41,3 +41,8 @@ jobs:
         env:
           BASE: ${{ steps.base.outputs.sha }}
         run: python3 scripts/publish-guard.py --base "$BASE" --live
+      - name: Notify IndexNow of verified changed pages
+        if: github.event_name == 'push' && github.ref == 'refs/heads/main'
+        env:
+          BASE: ${{ steps.base.outputs.sha }}
+        run: python3 scripts/submit-indexnow.py "$BASE"

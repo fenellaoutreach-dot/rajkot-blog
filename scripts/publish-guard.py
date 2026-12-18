@@ -126,6 +126,8 @@ def scan(root):
         if u==BASE+"/" and (p.h1id!=["homepage-heading"] or [norm(x) for x in p.h1]!=[HOME_H1]):bad("homepage H1 contract",u)
         if len(p.titles)!=1 or not norm(p.titles[0]):bad("title",u)
         else:title_map[norm(p.titles[0]).casefold()].append(u)
+        if len(p.titles)==1 and len(norm(p.titles[0]))>60:bad("title exceeds editorial target",u)
+        if p.val("description") and not 120<=len(norm(p.val("description")))<=159:bad("description outside editorial target",u)
         for k in ("description","viewport",*SOCIAL):
             if not p.val(k):bad("missing metadata",u,k)
             if len(p.meta.get(k,[]))>1:bad("duplicate metadata",u,k)
