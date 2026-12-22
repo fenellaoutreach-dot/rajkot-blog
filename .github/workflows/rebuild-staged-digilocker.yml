@@ -18,6 +18,8 @@ jobs:
           fetch-depth: 0
       - name: Rebuild archive, category pages and sitemap
         run: node scripts/rebuild-article-index.cjs
+      - name: Inspect generated City Guide archive membership
+        run: grep -n 'digilocker-registration-download-documents-verify-share-guide' articles/category/city-guide/index.html || true
       - name: Validate staged source
         run: |
           BASE=$(git rev-parse HEAD^)
