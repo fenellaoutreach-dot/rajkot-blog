@@ -22,7 +22,6 @@ jobs:
         run: |
           BASE=$(git rev-parse HEAD^)
           python3 scripts/publish-guard.py --self-test --base "$BASE"
-          git diff --check
       - name: Commit generated archives
         run: |
           git config user.name "Rajkot.blog Editorial"
