@@ -1,0 +1,34 @@
+name: Rebuild staged DigiLocker article archives
+on:
+  push:
+    branches: ['publish/digilocker-guide']
+    paths: ['articles/digilocker-registration-download-documents-verify-share-guide.html']
+permissions:
+  contents: write
+concurrency:
+  group: rajkot-digilocker-staging
+  cancel-in-progress: false
+jobs:
+  rebuild:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          fetch-depth: 0
+      - name: Rebuild archive, category pages and sitemap
+        run: node scripts/rebuild-article-index.cjs
+      - name: Validate staged source
+        run: |
+          BASE=$(git rev-parse HEAD^)
+          python3 scripts/publish-guard.py --self-test --base "$BASE"
+          git diff --check
+      - name: Commit generated archives
+        run: |
+          git config user.name "Rajkot.blog Editorial"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add index.html articles sitemap.xml
+          if ! git diff --cached --quiet; then
+            git commit -m "Rebuild DigiLocker article archives and category pages"
+            git push origin HEAD:refs/heads/publish/digilocker-guide
+          fi
