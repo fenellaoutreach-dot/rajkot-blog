@@ -1,0 +1,33 @@
+name: Rebuild UPI image fix archives
+on:
+  push:
+    branches: ['fix/upi-hero-image']
+    paths: ['articles/upi-payment-failed-money-debited-refund-rules-india.html']
+permissions:
+  contents: write
+concurrency:
+  group: rajkot-upi-image-fix
+  cancel-in-progress: false
+jobs:
+  rebuild:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@d23441a48e516b6c34aea4fa41551a30e30af803
+        with:
+          fetch-depth: 0
+      - name: Rebuild article archive, category pages and sitemap
+        run: node scripts/rebuild-article-index.cjs
+      - name: Validate staged source
+        run: |
+          BASE=$(git rev-parse HEAD^)
+          python3 scripts/publish-guard.py --self-test --base "$BASE"
+      - name: Commit generated archives
+        run: |
+          git config user.name "Rajkot.blog Editorial"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add index.html articles sitemap.xml
+          if ! git diff --cached --quiet; then
+            git commit -m "Rebuild UPI image references across archives"
+            git push origin HEAD:refs/heads/fix/upi-hero-image
+          fi
